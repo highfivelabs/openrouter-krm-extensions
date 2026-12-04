@@ -18,5 +18,7 @@ var Vendor = &rest.Vendor{
 	// these.
 	AllowedHosts:   []string{"openrouter.ai"},
 	CredentialKeys: []string{"managementKey"},
-	Authorize:      func(r *http.Request, c map[string]string) { r.Header.Set("Authorization", "Bearer "+c["managementKey"]) },
+	Authorize: func(r *http.Request, c map[string]string) {
+		r.Header.Set("Authorization", "Bearer "+c["managementKey"])
+	},
 }
