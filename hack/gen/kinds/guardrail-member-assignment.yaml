@@ -1,0 +1,48 @@
+# Hand-written: one organization member assigned to a guardrail, made and
+# removed by the bulk calls (POST .../assignments/members and
+# .../members/remove, one user each here) and found in the guardrail's list.
+# Sources: the pinned spec (BulkAssignMembersToGuardrail,
+# ListGuardrailMemberAssignments, BulkUnassignMembersFromGuardrail) and the
+# Terraform provider v0.3.375 (internal/provider/guardrailmemberassignment_resource.go).
+# The provider's workspace_id only checks, before the create, that the
+# guardrail is in that workspace and is not its default; no call takes it,
+# so it is not a field here.
+#
+# The read lists one page of at most 100 members: the API pages by offset,
+# which a find read does not follow.
+terraform: [openrouter_guardrail_member_assignment]
+kind: GuardrailMemberAssignment
+group: guardrail
+shape: crud
+params:
+  guardrail_id:
+    type: string
+    format: uuid
+    description: The unique identifier of the guardrail
+fields:
+  user_id:
+    type: string
+    minLength: 1
+    description: Clerk user ID of the assigned member
+required: [user_id]
+id: user_id
+sample:
+  guardrail_id: 550e8400-e29b-41d4-a716-446655440000
+  user_id: user_abc123
+serverFields:
+  organization_id: org_xyz789
+  assigned_by: user_abc123
+  created_at: '2025-08-24T10:30:00Z'
+create:
+  method: POST
+  path: /guardrails/{guardrail_id}/assignments/members
+  request: {member_user_ids: ['{user_id}']}
+read:
+  method: GET
+  path: /guardrails/{guardrail_id}/assignments/members
+  query: {limit: '100'}
+  find: {list: data, field: user_id}
+delete:
+  method: POST
+  path: /guardrails/{guardrail_id}/assignments/members/remove
+  request: {member_user_ids: ['{user_id}']}

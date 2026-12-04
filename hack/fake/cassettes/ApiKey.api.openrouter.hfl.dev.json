@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/keys",
+      "body": "{\"name\":\"My New API Key\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"My New API Key\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/keys/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"My New API Key\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/keys/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"My New API Key\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/keys/270000001",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"changed-name\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/keys/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"changed-name\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/keys/270000001",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"hfl-live-drift\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/keys/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"hfl-live-drift\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/keys/270000001",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"changed-name\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/keys/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"byok_usage\":17.38,\"byok_usage_daily\":17.38,\"byok_usage_monthly\":17.38,\"byok_usage_weekly\":17.38,\"created_at\":\"2025-08-24T10:30:00Z\",\"disabled\":false,\"external_user\":\"example-external-user\",\"hash\":270000001,\"label\":\"sk-or-v1-0e6...1c96\",\"last_used_at\":\"2026-09-15T15:45:00Z\",\"limit_remaining\":74.5,\"name\":\"changed-name\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"usage\":25.5,\"usage_daily\":25.5,\"usage_monthly\":25.5,\"usage_weekly\":25.5}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/keys/270000001",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/keys/270000001",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/guardrails/policies/account",
+      "body": "{\"config\":{\"allowed_providers\":[\"openai\"]},\"name\":\"Example model availability policy\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"allowed_providers\":[\"openai\"]},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000013,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"Example model availability policy\",\"policy_type\":\"model_availability\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"allowed_providers\":[\"openai\"]},\"id\":270000013,\"name\":\"Example model availability policy\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"allowed_providers\":[\"openai\"]},\"id\":270000013,\"name\":\"Example model availability policy\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/account/270000013",
+      "body": "{\"config\":{\"allowed_providers\":[\"openai\"]},\"name\":\"changed-name\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"allowed_providers\":[\"openai\"]},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000013,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"changed-name\",\"policy_type\":\"model_availability\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"allowed_providers\":[\"openai\"]},\"id\":270000013,\"name\":\"changed-name\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/account/270000013",
+      "body": "{\"name\":\"hfl-live-drift\",\"policy_type\":\"model_availability\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"allowed_providers\":[\"openai\"]},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000013,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"hfl-live-drift\",\"policy_type\":\"model_availability\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"allowed_providers\":[\"openai\"]},\"id\":270000013,\"name\":\"hfl-live-drift\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/account/270000013",
+      "body": "{\"config\":{\"allowed_providers\":[\"openai\"]},\"name\":\"changed-name\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"allowed_providers\":[\"openai\"]},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000013,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"changed-name\",\"policy_type\":\"model_availability\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"allowed_providers\":[\"openai\"]},\"id\":270000013,\"name\":\"changed-name\",\"policy_type\":\"model_availability\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/guardrails/policies/account/270000013",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    }
+  ]
+}

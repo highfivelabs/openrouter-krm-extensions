@@ -1,0 +1,47 @@
+# Hand-written: one API key assigned to a guardrail. The API assigns and
+# unassigns keys in bulk (POST .../assignments/keys and .../keys/remove, one
+# hash each here) and lists a guardrail's keys; nothing names one
+# assignment. Sources: the pinned spec (BulkAssignKeysToGuardrail,
+# ListGuardrailKeyAssignments, BulkUnassignKeysFromGuardrail) and the
+# Terraform provider v0.3.375 (internal/provider/guardrailkeyassignment_resource.go),
+# which makes the same calls.
+#
+# The read lists one page of at most 100 keys: the API pages by offset,
+# which a find read does not follow.
+terraform: [openrouter_guardrail_key_assignment]
+kind: GuardrailKeyAssignment
+group: guardrail
+shape: crud
+params:
+  guardrail_id:
+    type: string
+    format: uuid
+    description: The unique identifier of the guardrail
+fields:
+  key_hash:
+    type: string
+    minLength: 1
+    description: Hash of the assigned API key
+required: [key_hash]
+id: key_hash
+sample:
+  guardrail_id: 550e8400-e29b-41d4-a716-446655440000
+  key_hash: example-key-hash
+serverFields:
+  key_label: example-key-label
+  key_name: Production Key
+  assigned_by: user_abc123
+  created_at: '2025-08-24T10:30:00Z'
+create:
+  method: POST
+  path: /guardrails/{guardrail_id}/assignments/keys
+  request: {key_hashes: ['{key_hash}']}
+read:
+  method: GET
+  path: /guardrails/{guardrail_id}/assignments/keys
+  query: {limit: '100'}
+  find: {list: data, field: key_hash}
+delete:
+  method: POST
+  path: /guardrails/{guardrail_id}/assignments/keys/remove
+  request: {key_hashes: ['{key_hash}']}
