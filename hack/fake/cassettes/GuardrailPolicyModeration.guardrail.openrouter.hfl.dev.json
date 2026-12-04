@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/guardrails/policies/moderation",
+      "body": "{\"config\":{},\"name\":\"Engineering monthly budget\",\"policy_type\":\"moderation\",\"workspace_id\":\"example-workspace-id\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"Engineering monthly budget\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/moderation/270000006?workspace_id=example-workspace-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"Engineering monthly budget\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/moderation/270000006?workspace_id=example-workspace-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"Engineering monthly budget\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/moderation/270000006",
+      "body": "{\"config\":{},\"name\":\"changed-name\",\"workspace_id\":\"example-workspace-id\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/moderation/270000006?workspace_id=example-workspace-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/moderation/270000006",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"hfl-live-drift\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/moderation/270000006?workspace_id=example-workspace-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"hfl-live-drift\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/moderation/270000006",
+      "body": "{\"config\":{},\"name\":\"changed-name\",\"workspace_id\":\"example-workspace-id\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/moderation/270000006?workspace_id=example-workspace-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{},\"id\":270000006,\"is_account_policy\":true,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"moderation\",\"reference\":\"legacy_mapping\",\"replaces_legacy_default\":true,\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/guardrails/policies/moderation/270000006?workspace_id=example-workspace-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/moderation/270000006?workspace_id=example-workspace-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

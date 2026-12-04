@@ -1,0 +1,40 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/workspaces/example-workspace-ref/budgets/example-interval",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/workspaces/example-workspace-ref/budgets/example-interval",
+      "body": "{\"limit_usd\":100}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"limit_usd\":100,\"reset_interval\":\"monthly\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_id\":\"550e8400-e29b-41d4-a716-446655440000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/example-workspace-ref/budgets/example-interval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"limit_usd\":100,\"reset_interval\":\"monthly\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_id\":\"550e8400-e29b-41d4-a716-446655440000\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/workspaces/example-workspace-ref/budgets/example-interval",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/example-workspace-ref/budgets/example-interval",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

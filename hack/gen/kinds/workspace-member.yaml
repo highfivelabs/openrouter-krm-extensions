@@ -1,0 +1,46 @@
+# Hand-written: one organization member of a workspace, added and removed by
+# the bulk calls (POST /workspaces/{id}/members/add and .../members/remove,
+# one user each here) and found in the workspace's member list. Sources: the
+# pinned spec (BulkAddWorkspaceMembers, ListWorkspaceMembers,
+# BulkRemoveWorkspaceMembers) and the Terraform provider v0.3.375
+# (internal/provider/workspacemember_resource.go). The member's role is the
+# workspace role matching their organization role: the API sets it, and it
+# is read back in status.
+#
+# The read lists one page of at most 100 members: the API pages by offset,
+# which a find read does not follow.
+terraform: [openrouter_workspace_member]
+kind: WorkspaceMember
+group: workspace
+shape: crud
+params:
+  workspace_id:
+    type: string
+    minLength: 1
+    description: The workspace ID (UUID) or slug
+fields:
+  user_id:
+    type: string
+    minLength: 1
+    description: Clerk user ID of the member
+required: [user_id]
+id: user_id
+sample:
+  workspace_id: 550e8400-e29b-41d4-a716-446655440000
+  user_id: user_abc123
+serverFields:
+  role: member
+  created_at: '2025-08-24T10:30:00Z'
+create:
+  method: POST
+  path: /workspaces/{workspace_id}/members/add
+  request: {user_ids: ['{user_id}']}
+read:
+  method: GET
+  path: /workspaces/{workspace_id}/members
+  query: {limit: '100'}
+  find: {list: data, field: user_id}
+delete:
+  method: POST
+  path: /workspaces/{workspace_id}/members/remove
+  request: {user_ids: ['{user_id}']}

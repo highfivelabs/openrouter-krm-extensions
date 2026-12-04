@@ -1,0 +1,36 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/guardrails/550e8400-e29b-41d4-a716-446655440000/assignments/keys",
+      "body": "{\"key_hashes\":[\"example-key-hash\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"assigned_by\":\"user_abc123\",\"created_at\":\"2025-08-24T10:30:00Z\",\"key_hash\":\"example-key-hash\",\"key_label\":\"example-key-label\",\"key_name\":\"Production Key\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/550e8400-e29b-41d4-a716-446655440000/assignments/keys?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"key_hash\":\"example-key-hash\"}]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/guardrails/550e8400-e29b-41d4-a716-446655440000/assignments/keys/remove",
+      "body": "{\"key_hashes\":[\"example-key-hash\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/550e8400-e29b-41d4-a716-446655440000/assignments/keys?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    }
+  ]
+}

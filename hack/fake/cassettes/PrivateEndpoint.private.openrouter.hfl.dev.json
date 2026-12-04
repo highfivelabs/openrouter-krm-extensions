@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/private-endpoints",
+      "body": "{\"model_permaslug\":\"openai/gpt-4o-2024-08-06\",\"provider_slug\":\"azure\",\"upstream_model_id\":\"gpt-4o-prod\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"id\":270000008,\"max_completion_tokens\":131072,\"model_name\":\"OpenAI: GPT-4o\",\"model_permaslug\":\"openai/gpt-4o-2024-08-06\",\"model_slug\":\"openai/gpt-4o\",\"provider_name\":\"Azure\",\"provider_slug\":\"azure\",\"status\":\"active\",\"tested_parameters\":[],\"upstream_model_id\":\"gpt-4o-prod\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/private-endpoints/270000008",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"id\":270000008,\"max_completion_tokens\":131072,\"model_name\":\"OpenAI: GPT-4o\",\"model_permaslug\":\"openai/gpt-4o-2024-08-06\",\"model_slug\":\"openai/gpt-4o\",\"provider_name\":\"Azure\",\"provider_slug\":\"azure\",\"status\":\"active\",\"tested_parameters\":[],\"upstream_model_id\":\"gpt-4o-prod\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/private-endpoints/270000008",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/private-endpoints/270000008",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

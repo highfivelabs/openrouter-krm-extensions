@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/organization/settings",
+      "body": "{\"is_filtered_model_catalog_enabled\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"is_filtered_model_catalog_enabled\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"is_filtered_model_catalog_enabled\":true}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/organization/settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"is_filtered_model_catalog_enabled\":true}}\n"
+    }
+  ]
+}

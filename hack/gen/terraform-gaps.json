@@ -1,0 +1,33 @@
+{
+  "openrouterteam/openrouter": {
+    "tf_version": "0.3.375",
+    "downloads": 208584,
+    "total": 23,
+    "covered_by_operators": [],
+    "gaps": [
+      "openrouter_api_key",
+      "openrouter_byok_key",
+      "openrouter_guardrail",
+      "openrouter_guardrail_key_assignment",
+      "openrouter_guardrail_member_assignment",
+      "openrouter_guardrail_policy_account_budget",
+      "openrouter_guardrail_policy_account_model_availability",
+      "openrouter_guardrail_policy_account_moderation",
+      "openrouter_guardrail_policy_api_key_assignment",
+      "openrouter_guardrail_policy_budget",
+      "openrouter_guardrail_policy_member_assignment",
+      "openrouter_guardrail_policy_model_availability",
+      "openrouter_guardrail_policy_moderation",
+      "openrouter_guardrail_policy_scim_group_assignment",
+      "openrouter_observability_destination",
+      "openrouter_organization_settings",
+      "openrouter_private_endpoint",
+      "openrouter_scim_group_mapping",
+      "openrouter_scim_organization_role_mapping",
+      "openrouter_workspace",
+      "openrouter_workspace_budget",
+      "openrouter_workspace_default_guardrail",
+      "openrouter_workspace_member"
+    ]
+  }
+}

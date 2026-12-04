@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/scim/group-mappings",
+      "body": "{\"role\":\"admin\",\"scim_group_id\":\"example-scim-group-id\",\"workspace_id\":\"example-workspace-id\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"admin\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/group-mappings/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"admin\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/group-mappings/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"admin\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/scim/group-mappings/270000009",
+      "body": "{\"role\":\"changed-role\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"changed-role\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/group-mappings/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"changed-role\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/scim/group-mappings/270000009",
+      "body": "{\"role\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"hfl-live-drift\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/group-mappings/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"hfl-live-drift\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/scim/group-mappings/270000009",
+      "body": "{\"role\":\"changed-role\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"changed-role\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/group-mappings/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000009,\"organization_id\":\"example-organization-id\",\"role\":\"changed-role\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\",\"workspace_id\":\"example-workspace-id\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/scim/group-mappings/270000009?keep_members=true",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/scim/group-mappings/270000009",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

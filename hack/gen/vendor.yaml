@@ -1,0 +1,92 @@
+# Inputs to krm-rest-runtime/gen/krmgen.py. The spec is pinned to the commit in its url;
+# hack/gen/fetch-specs.sh downloads it. overrides: map (Terraform type -> API item path),
+# exclude (Terraform types), excludePaths (API item paths).
+#
+# The spec: OpenRouter's OpenAPI document (info.license MIT), as OpenRouter's
+# Apache-2.0 TypeScript SDK commits it (.speakeasy/in.openapi.yaml at
+# 0df29f48, 2026-12-04). OpenRouter's Terraform provider v0.3.375, the release
+# terraform-gaps.json names, was built from the same bytes (its
+# .speakeasy/in.openapi.yaml at that tag). The document OpenRouter serves at
+# https://openrouter.ai/openapi.json (fetched 2026-12-04) has the same paths,
+# plus SDK-generator annotations.
+vendor: openrouter
+title: OpenRouter
+groupSuffix: openrouter.hfl.dev
+connectionKind: Connection
+credentialKeys:
+- managementKey
+baseURLHelp: 'OpenRouter API base URL; default https://openrouter.ai/api/v1.'
+terraform:
+  provider: openrouterteam/openrouter
+  prefix: openrouter
+  gaps: terraform-gaps.json
+specs:
+- file: specs/openrouter.yaml
+  url: https://raw.githubusercontent.com/OpenRouterTeam/typescript-sdk/0df29f48811b0b5b8bf1dd528aec0fc2bf0035fc/.speakeasy/in.openapi.yaml
+# Every management answer wraps the object in {"data": ...}; requests are bare.
+envelope:
+  response:
+  - data
+# Body fields a create takes and the item's own update does not (an API
+# key's expires_at, a guardrail policy's policy_type) are create-only.
+createOnlyFromSpec: true
+# Kinds written by hand (hack/gen/kinds/): assignments made and removed by
+# bulk calls and found in a list, and the workspace-wide guardrail policies,
+# one kind per policy type on one oneOf endpoint. The policy files are
+# written by hack/gen/openrouter/derive.py from the pinned spec.
+handwritten: {dir: kinds}
+overrides:
+  map:
+    # /byok is the BYOK provider credentials API ("bring your own key").
+    openrouter_byok_key: /byok/{id}
+    openrouter_scim_organization_role_mapping: /scim/organization-role-mappings/{id}
+  # No GET of one role mapping: found in the list, which answers them all.
+  readFrom:
+    /scim/organization-role-mappings/{id}: {path: /scim/organization-role-mappings, list: data, field: id}
+  # A policy belongs to a workspace: an organization management key must
+  # name it on the read and the delete (a workspace-scoped key may name its own).
+  # workspace_id fills those queries, so it is required (the spec's own schema).
+  extraFields:
+    /guardrails/policies/budget/{id}: &policyWorkspace
+      workspace_id:
+        type: string
+        format: uuid
+        description: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+        required: true
+    /guardrails/policies/model-availability/{id}: *policyWorkspace
+    /guardrails/policies/moderation/{id}: *policyWorkspace
+  readQuery:
+    /guardrails/policies/budget/{id}: {workspace_id: '{workspace_id}'}
+    /guardrails/policies/model-availability/{id}: {workspace_id: '{workspace_id}'}
+    /guardrails/policies/moderation/{id}: {workspace_id: '{workspace_id}'}
+  deleteQuery:
+    /guardrails/policies/budget/{id}: {workspace_id: '{workspace_id}'}
+    /guardrails/policies/model-availability/{id}: {workspace_id: '{workspace_id}'}
+    /guardrails/policies/moderation/{id}: {workspace_id: '{workspace_id}'}
+    # Required. true keeps the workspace members the mapping granted, as
+    # manually managed ones; false removes them. Terraform's default is true.
+    /scim/group-mappings/{id}: {keep_members: 'true'}
+  # A SCIM group's policy assignment is removed by clearing it, as Terraform
+  # does. rate_limit is left alone: it is an Enterprise beta that refuses
+  # other keys.
+  deleteBody:
+    /guardrails/policies/assignments/scim-groups/{mapping_id}: {method: PATCH, body: {budget: null, model_availability: null, moderation: null}}
+  # Compare-and-swap writes (expected_assignment, the state a read answered):
+  # drafts until a delete can send what a read just answered (draftNotes).
+  excludePaths:
+  - /guardrails/policies/assignments/api-keys/{hash}
+  - /guardrails/policies/assignments/members/{member_id}
+draftNotes:
+  openrouter_guardrail_policy_api_key_assignment: >-
+    PUT /guardrails/policies/assignments/api-keys/{hash} assigns (assigned: true) and
+    unassigns (assigned: false) one policy, and requires expected_assignment, the state
+    the GET answered ({opted_out, policy_ids, workspace_default_policy_ids}); it fails with
+    409 if that changed. An update can send it ({current.*} in a request template), but a
+    delete's request is filled without the current resource, so the unassign cannot.
+  openrouter_guardrail_policy_member_assignment: >-
+    As openrouter_guardrail_policy_api_key_assignment, at
+    /guardrails/policies/assignments/members/{member_id}.
+  openrouter_workspace_default_guardrail: >-
+    The default guardrail is named only by a workspace's default_guardrail_id (GET
+    /workspaces/{id}), then changed with PATCH /guardrails/{id} and never deleted. Adopting
+    it needs its ID from one object's field; overrides.adopt finds the ID in a list.

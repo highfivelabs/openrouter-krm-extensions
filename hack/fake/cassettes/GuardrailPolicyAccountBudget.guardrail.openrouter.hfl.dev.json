@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/guardrails/policies/account",
+      "body": "{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"name\":\"Example budget policy\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000012,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"Example budget policy\",\"policy_type\":\"budget\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"id\":270000012,\"name\":\"Example budget policy\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"id\":270000012,\"name\":\"Example budget policy\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/account/270000012",
+      "body": "{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"name\":\"changed-name\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000012,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"changed-name\",\"policy_type\":\"budget\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"id\":270000012,\"name\":\"changed-name\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/account/270000012",
+      "body": "{\"name\":\"hfl-live-drift\",\"policy_type\":\"budget\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000012,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"hfl-live-drift\",\"policy_type\":\"budget\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"id\":270000012,\"name\":\"hfl-live-drift\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/account/270000012",
+      "body": "{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"name\":\"changed-name\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"created_at\":\"2025-08-24T10:30:00Z\",\"id\":270000012,\"is_synced\":false,\"is_workspace_default_synced\":false,\"name\":\"changed-name\",\"policy_type\":\"budget\",\"updated_at\":\"2025-08-24T15:45:00Z\",\"workspace_count\":1,\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"config\":{\"include_byok_in_budgets\":false,\"limit_usd\":200,\"reset_interval\":\"monthly\"},\"id\":270000012,\"name\":\"changed-name\",\"policy_type\":\"budget\",\"workspace_ids\":[\"0df9e665-d932-5740-b2c7-b52af166bc11\"]}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/guardrails/policies/account/270000012",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/account",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    }
+  ]
+}

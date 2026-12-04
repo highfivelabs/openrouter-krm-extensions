@@ -1,0 +1,2720 @@
+{
+ "provider": "openrouterteam/openrouter",
+ "resources": {
+  "openrouter_api_key": {
+   "attributes": {
+    "byok_usage": {
+     "computed": true
+    },
+    "byok_usage_daily": {
+     "computed": true
+    },
+    "byok_usage_monthly": {
+     "computed": true
+    },
+    "byok_usage_weekly": {
+     "computed": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "creator_user_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "disabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "expires_at": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "external": {
+     "nested": {
+      "attributes": {
+       "api_key": {
+        "optional": true,
+        "type": "string"
+       },
+       "user": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "external_user": {
+     "computed": true
+    },
+    "hash": {
+     "computed": true
+    },
+    "include_byok_in_limit": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "key": {
+     "computed": true
+    },
+    "label": {
+     "computed": true
+    },
+    "last_used_at": {
+     "computed": true
+    },
+    "limit": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "limit_remaining": {
+     "computed": true
+    },
+    "limit_reset": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "usage": {
+     "computed": true
+    },
+    "usage_daily": {
+     "computed": true
+    },
+    "usage_monthly": {
+     "computed": true
+    },
+    "usage_weekly": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_byok_key": {
+   "attributes": {
+    "allowed_api_key_hashes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "allowed_models": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "allowed_user_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "created_at": {
+     "computed": true
+    },
+    "declared_region": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "declared_zdr": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "disabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "is_byok_only": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_exclusive": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_fallback": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_required": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "key": {
+     "optional": true,
+     "sensitive": true,
+     "type": "string"
+    },
+    "key_wo": {
+     "optional": true,
+     "sensitive": true,
+     "type": "string"
+    },
+    "key_wo_version": {
+     "optional": true,
+     "type": "number"
+    },
+    "label": {
+     "computed": true
+    },
+    "name": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "provider_slug": {
+     "required": true,
+     "type": "string"
+    },
+    "sort_order": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail": {
+   "attributes": {
+    "allow_provisional_providers": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allow_safety_retention_google": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allow_safety_retention_openai": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allow_safety_retention_other": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allowed_data_regions": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "allowed_models": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "allowed_providers": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "content_filter_builtins": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "action": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "label": {
+        "computed": true,
+        "deprecated": true,
+        "optional": true,
+        "type": "string"
+       },
+       "scan_scope": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "slug": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "content_filters": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "action": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "is_enforced": {
+        "computed": true
+       },
+       "label": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "pattern": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "enable_free_model_publication": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enable_free_model_training": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enable_paid_model_training": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_first_party_harness_models": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr": {
+     "computed": true,
+     "deprecated": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_anthropic": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_google": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_openai": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_other": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_xai": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "ignored_models": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "ignored_providers": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "include_byok_in_budgets": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "limit_usd": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "reset_interval": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_key_assignment": {
+   "attributes": {
+    "guardrail_id": {
+     "required": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "key_hash": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_member_assignment": {
+   "attributes": {
+    "guardrail_id": {
+     "required": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "user_id": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_policy_account_budget": {
+   "attributes": {
+    "config": {
+     "nested": {
+      "attributes": {
+       "include_byok_in_budgets": {
+        "required": true,
+        "type": "bool"
+       },
+       "limit_usd": {
+        "optional": true,
+        "type": "number"
+       },
+       "reset_interval": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "required": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_default": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_synced": {
+     "computed": true
+    },
+    "is_workspace_default_synced": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "opted_out_workspace_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    }
+   }
+  },
+  "openrouter_guardrail_policy_account_model_availability": {
+   "attributes": {
+    "config": {
+     "nested": {
+      "attributes": {
+       "allow_provisional_providers": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allow_safety_retention_google": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allow_safety_retention_openai": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allow_safety_retention_other": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allowed_data_regions": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "allowed_models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "allowed_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "enable_free_model_publication": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enable_free_model_training": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enable_paid_model_training": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_first_party_harness_models": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_anthropic": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_google": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_openai": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_other": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_xai": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "ignored_models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "ignored_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_banned_authors": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_banned_models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_banned_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "require_eu_data_region": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "required": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_default": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_synced": {
+     "computed": true
+    },
+    "is_workspace_default_synced": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "opted_out_workspace_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    }
+   }
+  },
+  "openrouter_guardrail_policy_account_moderation": {
+   "attributes": {
+    "config": {
+     "nested": {
+      "attributes": {
+       "armor": {
+        "nested": {
+         "attributes": {
+          "classifier_context": {
+           "computed": true,
+           "nested": {
+            "attributes": {
+             "additional_properties": {
+              "computed": true,
+              "optional": true,
+              "type": [
+               "map",
+               "string"
+              ]
+             },
+             "auto_mode": {
+              "computed": true,
+              "nested": {
+               "attributes": {
+                "allow": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_rule": {
+                    "nested": {
+                     "attributes": {
+                      "id": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "instructions": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "threshold": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "number"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                },
+                "environment": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_environment_entry": {
+                    "nested": {
+                     "attributes": {
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "value": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                },
+                "hard_deny": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_rule": {
+                    "nested": {
+                     "attributes": {
+                      "id": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "instructions": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "threshold": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "number"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                },
+                "soft_deny": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_rule": {
+                    "nested": {
+                     "attributes": {
+                      "id": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "instructions": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "threshold": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "number"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                }
+               },
+               "nesting_mode": "single"
+              },
+              "optional": true
+             },
+             "v": {
+              "computed": true,
+              "optional": true,
+              "type": "number"
+             }
+            },
+            "nesting_mode": "single"
+           },
+           "optional": true
+          },
+          "mode": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "on_error": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "use_cc_style_default_rules": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "broadcast_model_armor_flagged_requests": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "content_filter_builtins": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "action": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "label": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "scan_scope": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "slug": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "content_filters": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "action": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "label": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "pattern": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "enable_model_armor_injection_protection": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "lakera_injection_protection_mode": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "model_armor_injection_confidence_level": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "model_armor_injection_protection_mode": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "platform_image_moderated_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_moderated_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "required": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_default": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_synced": {
+     "computed": true
+    },
+    "is_workspace_default_synced": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "opted_out_workspace_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    }
+   }
+  },
+  "openrouter_guardrail_policy_api_key_assignment": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "key_hash": {
+     "required": true,
+     "type": "string"
+    },
+    "policy_id": {
+     "required": true,
+     "type": "string"
+    },
+    "policy_type": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_policy_budget": {
+   "attributes": {
+    "api_key_hashes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "config": {
+     "nested": {
+      "attributes": {
+       "include_byok_in_budgets": {
+        "required": true,
+        "type": "bool"
+       },
+       "limit_usd": {
+        "optional": true,
+        "type": "number"
+       },
+       "reset_interval": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "required": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_workspace_default": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "member_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "move_existing_assignments": {
+     "optional": true,
+     "type": "bool"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "opted_out_api_key_hashes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "opted_out_member_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "overridden_api_key_hashes": {
+     "computed": true
+    },
+    "overridden_member_ids": {
+     "computed": true
+    },
+    "policy_type": {
+     "required": true,
+     "type": "string"
+    },
+    "reference": {
+     "computed": true
+    },
+    "replaces_legacy_default": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_policy_member_assignment": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "member_id": {
+     "required": true,
+     "type": "string"
+    },
+    "policy_id": {
+     "required": true,
+     "type": "string"
+    },
+    "policy_type": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_policy_model_availability": {
+   "attributes": {
+    "api_key_hashes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "config": {
+     "nested": {
+      "attributes": {
+       "allow_provisional_providers": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allow_safety_retention_google": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allow_safety_retention_openai": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allow_safety_retention_other": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "allowed_data_regions": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "allowed_models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "allowed_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "enable_free_model_publication": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enable_free_model_training": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enable_paid_model_training": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_first_party_harness_models": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_anthropic": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_google": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_openai": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_other": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "enforce_zdr_xai": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "ignored_models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "ignored_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_banned_authors": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_banned_models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_banned_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "require_eu_data_region": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "required": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_workspace_default": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "member_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "move_existing_assignments": {
+     "optional": true,
+     "type": "bool"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "opted_out_api_key_hashes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "opted_out_member_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "overridden_api_key_hashes": {
+     "computed": true
+    },
+    "overridden_member_ids": {
+     "computed": true
+    },
+    "policy_type": {
+     "required": true,
+     "type": "string"
+    },
+    "reference": {
+     "computed": true
+    },
+    "replaces_legacy_default": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_policy_moderation": {
+   "attributes": {
+    "api_key_hashes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "config": {
+     "nested": {
+      "attributes": {
+       "armor": {
+        "nested": {
+         "attributes": {
+          "classifier_context": {
+           "computed": true,
+           "nested": {
+            "attributes": {
+             "additional_properties": {
+              "computed": true,
+              "optional": true,
+              "type": [
+               "map",
+               "string"
+              ]
+             },
+             "auto_mode": {
+              "computed": true,
+              "nested": {
+               "attributes": {
+                "allow": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_rule": {
+                    "nested": {
+                     "attributes": {
+                      "id": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "instructions": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "threshold": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "number"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                },
+                "environment": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_environment_entry": {
+                    "nested": {
+                     "attributes": {
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "value": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                },
+                "hard_deny": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_rule": {
+                    "nested": {
+                     "attributes": {
+                      "id": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "instructions": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "threshold": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "number"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                },
+                "soft_deny": {
+                 "computed": true,
+                 "nested": {
+                  "attributes": {
+                   "armor_rule": {
+                    "nested": {
+                     "attributes": {
+                      "id": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "instructions": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "name": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "string"
+                      },
+                      "threshold": {
+                       "computed": true,
+                       "optional": true,
+                       "type": "number"
+                      }
+                     },
+                     "nesting_mode": "single"
+                    },
+                    "optional": true
+                   },
+                   "str": {
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "list"
+                 },
+                 "optional": true
+                }
+               },
+               "nesting_mode": "single"
+              },
+              "optional": true
+             },
+             "v": {
+              "computed": true,
+              "optional": true,
+              "type": "number"
+             }
+            },
+            "nesting_mode": "single"
+           },
+           "optional": true
+          },
+          "mode": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "on_error": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "use_cc_style_default_rules": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "broadcast_model_armor_flagged_requests": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "content_filter_builtins": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "action": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "label": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "scan_scope": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "slug": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "content_filters": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "action": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "label": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "pattern": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "enable_model_armor_injection_protection": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "lakera_injection_protection_mode": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "model_armor_injection_confidence_level": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "model_armor_injection_protection_mode": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "platform_image_moderated_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "platform_moderated_providers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "required": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_account_policy": {
+     "computed": true
+    },
+    "is_workspace_default": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "member_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "move_existing_assignments": {
+     "optional": true,
+     "type": "bool"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "opted_out_api_key_hashes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "opted_out_member_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "overridden_api_key_hashes": {
+     "computed": true
+    },
+    "overridden_member_ids": {
+     "computed": true
+    },
+    "policy_type": {
+     "required": true,
+     "type": "string"
+    },
+    "reference": {
+     "computed": true
+    },
+    "replaces_legacy_default": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_guardrail_policy_scim_group_assignment": {
+   "attributes": {
+    "budget": {
+     "optional": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "mapping_id": {
+     "required": true,
+     "type": "string"
+    },
+    "model_availability": {
+     "optional": true,
+     "type": "string"
+    },
+    "moderation": {
+     "optional": true,
+     "type": "string"
+    },
+    "rate_limit": {
+     "optional": true,
+     "type": "string"
+    },
+    "scim_group_id": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true
+    }
+   }
+  },
+  "openrouter_observability_destination": {
+   "attributes": {
+    "api_key_hashes": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "arize": {
+     "computed": true
+    },
+    "braintrust": {
+     "computed": true
+    },
+    "broadcast_generation_cost": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "broadcast_generation_cost_allocation": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "broadcast_generation_identity": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "broadcast_generation_request_context": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "clickhouse": {
+     "computed": true
+    },
+    "config": {
+     "optional": true,
+     "sensitive": true,
+     "type": [
+      "map",
+      "string"
+     ]
+    },
+    "config_secrets_wo": {
+     "optional": true,
+     "sensitive": true,
+     "type": [
+      "map",
+      "string"
+     ]
+    },
+    "config_secrets_wo_version": {
+     "optional": true,
+     "type": "number"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "datadog": {
+     "computed": true
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "filter_rules": {
+     "nested": {
+      "attributes": {
+       "enabled": {
+        "computed": true,
+        "optional": true,
+        "type": "bool"
+       },
+       "groups": {
+        "nested": {
+         "attributes": {
+          "logic": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "rules": {
+           "nested": {
+            "attributes": {
+             "field": {
+              "required": true,
+              "type": "string"
+             },
+             "operator": {
+              "required": true,
+              "type": "string"
+             },
+             "value": {
+              "nested": {
+               "attributes": {
+                "number": {
+                 "optional": true,
+                 "type": "number"
+                },
+                "str": {
+                 "optional": true,
+                 "type": "string"
+                }
+               },
+               "nesting_mode": "single"
+              },
+              "optional": true
+             }
+            },
+            "nesting_mode": "list"
+           },
+           "required": true
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "required": true
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "grafana": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "langfuse": {
+     "computed": true
+    },
+    "langsmith": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "newrelic": {
+     "computed": true
+    },
+    "opik": {
+     "computed": true
+    },
+    "otel_collector": {
+     "computed": true
+    },
+    "posthog": {
+     "computed": true
+    },
+    "privacy_mode": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "ramp": {
+     "computed": true
+    },
+    "regions": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "s3": {
+     "computed": true
+    },
+    "sampling_rate": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "sentry": {
+     "computed": true
+    },
+    "snowflake": {
+     "computed": true
+    },
+    "type": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "weave": {
+     "computed": true
+    },
+    "webhook": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_organization_settings": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "is_filtered_model_catalog_enabled": {
+     "required": true,
+     "type": "bool"
+    }
+   }
+  },
+  "openrouter_private_endpoint": {
+   "attributes": {
+    "activate": {
+     "nested": {
+      "attributes": {
+       "workspace_id": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "base_url": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "declared_parameters": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "declared_region": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "declared_zdr": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "idempotency_key": {
+     "optional": true,
+     "type": "string"
+    },
+    "max_completion_tokens": {
+     "computed": true
+    },
+    "model_name": {
+     "computed": true
+    },
+    "model_permaslug": {
+     "required": true,
+     "type": "string"
+    },
+    "model_slug": {
+     "computed": true
+    },
+    "pricing": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "cache_read": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "cache_write": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "completion": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "prompt": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "provider_name": {
+     "computed": true
+    },
+    "provider_slug": {
+     "required": true,
+     "type": "string"
+    },
+    "settings": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "completions": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "chat": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "text": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "context_length": {
+        "computed": true,
+        "optional": true,
+        "type": "number"
+       },
+       "excluded_parameters": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "inputs": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "audio": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "base64_files": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "base64_images": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "file_urls": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "image_urls": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "max_completion_tokens": {
+        "computed": true,
+        "optional": true,
+        "type": "number"
+       },
+       "max_prompt_tokens": {
+        "computed": true,
+        "optional": true,
+        "type": "number"
+       },
+       "prompt_caching": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "cache_control": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "prompt_cache_key": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "quantization": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "reasoning": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "return_mechanism": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "supported": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "tool_choice": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "auto": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "function": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "none": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "required": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "status": {
+     "computed": true
+    },
+    "tested_parameters": {
+     "computed": true
+    },
+    "upstream_model_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_scim_group_mapping": {
+   "attributes": {
+    "boolean": {
+     "optional": true,
+     "type": "bool"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "keep_members_enum": {
+     "optional": true,
+     "type": "string"
+    },
+    "organization_id": {
+     "computed": true
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    },
+    "scim_group_id": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_scim_organization_role_mapping": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "precedence": {
+     "computed": true
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    },
+    "scim_group_display_name": {
+     "computed": true
+    },
+    "scim_group_id": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    }
+   }
+  },
+  "openrouter_workspace": {
+   "attributes": {
+    "confirm_default_workspace_deletion": {
+     "optional": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "created_by": {
+     "computed": true
+    },
+    "default_guardrail_id": {
+     "computed": true
+    },
+    "default_image_model": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "default_provider_sort": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "default_text_model": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "disabled_server_tools": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "id": {
+     "computed": true
+    },
+    "include_byok_in_budgets": {
+     "computed": true
+    },
+    "io_logging_api_key_ids": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "number"
+     ]
+    },
+    "io_logging_sampling_rate": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "is_data_discount_logging_enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_observability_broadcast_enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_observability_io_logging_enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "slug": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    }
+   }
+  },
+  "openrouter_workspace_budget": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "include_byok_in_budgets": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "interval": {
+     "required": true,
+     "type": "string"
+    },
+    "limit_usd": {
+     "required": true,
+     "type": "number"
+    },
+    "reset_interval": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true
+    },
+    "workspace_ref": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_workspace_default_guardrail": {
+   "attributes": {
+    "allow_provisional_providers": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allow_safety_retention_google": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allow_safety_retention_openai": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allow_safety_retention_other": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allowed_data_regions": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "allowed_models": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "allowed_providers": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "content_filter_builtins": {
+     "nested": {
+      "attributes": {
+       "action": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "label": {
+        "computed": true,
+        "deprecated": true,
+        "optional": true,
+        "type": "string"
+       },
+       "scan_scope": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "slug": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "content_filters": {
+     "nested": {
+      "attributes": {
+       "action": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "is_enforced": {
+        "computed": true
+       },
+       "label": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "pattern": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "enable_free_model_publication": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enable_free_model_training": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enable_paid_model_training": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_first_party_harness_models": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr": {
+     "computed": true,
+     "deprecated": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_anthropic": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_google": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_openai": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_other": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enforce_zdr_xai": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "ignored_models": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "ignored_providers": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "include_byok_in_budgets": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "limit_usd": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "name": {
+     "computed": true
+    },
+    "reset_interval": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openrouter_workspace_member": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "role": {
+     "computed": true
+    },
+    "user_id": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  }
+ },
+ "source": "terraform providers schema -json (terraform 1.5.4); facts only (no descriptions: the provider is MPL-2.0)",
+ "terraform": "1.5.4",
+ "version": "0.3.375"
+}

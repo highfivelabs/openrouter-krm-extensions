@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/scim/organization-role-mappings",
+      "body": "{\"role\":\"member\",\"scim_group_id\":\"example-scim-group-id\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"created_at\":\"example-created-at\",\"id\":270000010,\"precedence\":1,\"role\":\"member\",\"scim_group_display_name\":\"example-scim-group-display-name\",\"scim_group_id\":\"example-scim-group-id\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/organization-role-mappings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"id\":270000010,\"role\":\"member\",\"scim_group_id\":\"example-scim-group-id\"}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/scim/organization-role-mappings/270000010",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/scim/organization-role-mappings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    }
+  ]
+}

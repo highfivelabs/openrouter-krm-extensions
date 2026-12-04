@@ -1,0 +1,13 @@
+service,resources_total,resources_official,resources_ours_beyond,pct_covered
+batches,1,0,0,0.0
+byok,1,0,1,100.0
+external-users,1,0,0,0.0
+files,1,0,0,0.0
+guardrails,8,0,5,62.5
+keys,1,0,1,100.0
+observability,1,0,1,100.0
+organization,1,0,1,100.0
+private-endpoints,1,0,1,100.0
+private-providers,1,0,0,0.0
+scim,2,0,2,100.0
+workspaces,2,0,2,100.0
