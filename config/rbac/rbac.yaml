@@ -32,7 +32,9 @@ rules:
   - guardrailpolicyaccountbudgets
   - guardrailpolicyaccountmodelavailabilities
   - guardrailpolicyaccountmoderations
+  - guardrailpolicyapikeyassignments
   - guardrailpolicybudgets
+  - guardrailpolicymemberassignments
   - guardrailpolicymodelavailabilities
   - guardrailpolicymoderations
   - guardrailpolicyscimgroupassignments
@@ -43,6 +45,7 @@ rules:
   - scimgroupmappings
   - scimorganizationrolemappings
   - workspacebudgets
+  - workspacedefaultguardrails
   - workspacemembers
   - workspaces
   verbs:
@@ -68,7 +71,9 @@ rules:
   - guardrailpolicyaccountbudgets/status
   - guardrailpolicyaccountmodelavailabilities/status
   - guardrailpolicyaccountmoderations/status
+  - guardrailpolicyapikeyassignments/status
   - guardrailpolicybudgets/status
+  - guardrailpolicymemberassignments/status
   - guardrailpolicymodelavailabilities/status
   - guardrailpolicymoderations/status
   - guardrailpolicyscimgroupassignments/status
@@ -79,6 +84,7 @@ rules:
   - scimgroupmappings/status
   - scimorganizationrolemappings/status
   - workspacebudgets/status
+  - workspacedefaultguardrails/status
   - workspacemembers/status
   - workspaces/status
   verbs:
@@ -102,7 +108,9 @@ rules:
   - guardrailpolicyaccountbudgets/finalizers
   - guardrailpolicyaccountmodelavailabilities/finalizers
   - guardrailpolicyaccountmoderations/finalizers
+  - guardrailpolicyapikeyassignments/finalizers
   - guardrailpolicybudgets/finalizers
+  - guardrailpolicymemberassignments/finalizers
   - guardrailpolicymodelavailabilities/finalizers
   - guardrailpolicymoderations/finalizers
   - guardrailpolicyscimgroupassignments/finalizers
@@ -113,6 +121,7 @@ rules:
   - scimgroupmappings/finalizers
   - scimorganizationrolemappings/finalizers
   - workspacebudgets/finalizers
+  - workspacedefaultguardrails/finalizers
   - workspacemembers/finalizers
   - workspaces/finalizers
   verbs:

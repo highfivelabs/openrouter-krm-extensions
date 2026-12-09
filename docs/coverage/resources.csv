@@ -3,14 +3,14 @@ batches,/batches/{id},crud,,,
 byok,/byok/{id},crud,openrouter_byok_key,,ByokKey
 external-users,/external-users/{user},crud,,,
 files,/files/{file_id},crud,,,
-guardrails,/guardrails/policies/assignments/api-keys/{hash},settings,openrouter_guardrail_policy_api_key_assignment,,
-guardrails,/guardrails/policies/assignments/members/{member_id},settings,openrouter_guardrail_policy_member_assignment,,
+guardrails,/guardrails/policies/assignments/api-keys/{hash},settings,,,GuardrailPolicyApiKeyAssignment
+guardrails,/guardrails/policies/assignments/members/{member_id},settings,,,GuardrailPolicyMemberAssignment
 guardrails,/guardrails/policies/assignments/scim-groups/{mapping_id},settings,openrouter_guardrail_policy_scim_group_assignment,,GuardrailPolicyScimGroupAssignment
 guardrails,/guardrails/policies/budget/{id},crud,openrouter_guardrail_policy_budget,,GuardrailPolicyBudget
 guardrails,/guardrails/policies/capacity/{id},crud,,,
 guardrails,/guardrails/policies/model-availability/{id},crud,openrouter_guardrail_policy_model_availability,,GuardrailPolicyModelAvailability
 guardrails,/guardrails/policies/moderation/{id},crud,openrouter_guardrail_policy_moderation,,GuardrailPolicyModeration
-guardrails,/guardrails/{id},crud,openrouter_guardrail,,Guardrail
+guardrails,/guardrails/{id},crud,openrouter_guardrail,,Guardrail;WorkspaceDefaultGuardrail
 keys,/keys/{hash},crud,openrouter_api_key,,ApiKey
 observability,/observability/destinations/{id},crud,openrouter_observability_destination,,ObservabilityDestination
 organization,/organization/settings,settings,openrouter_organization_settings,,OrganizationSettings
