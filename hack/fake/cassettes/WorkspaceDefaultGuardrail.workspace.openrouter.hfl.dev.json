@@ -7,7 +7,7 @@
       "path": "/workspaces/0df9e665-d932-4000-8000-000000000001",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":[{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}]}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
     },
     {
       "method": "GET",
