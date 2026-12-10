@@ -55,8 +55,6 @@ spec:
                   workspace_id:
                     description: Workspace whose BYOK credential is used for the live validation call. The workspace must belong to your account.
                     type: string
-                required:
-                - workspace_id
               base_url:
                 description: HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
                 type: string
@@ -309,6 +307,8 @@ spec:
               message: spec.provider_slug is required (or set it from spec.fieldRefs.provider_slug or spec.secretRefs.provider_slug)
             - rule: has(self.upstream_model_id) || (has(self.fieldRefs) && 'upstream_model_id' in self.fieldRefs) || (has(self.secretRefs) && 'upstream_model_id' in self.secretRefs)
               message: spec.upstream_model_id is required (or set it from spec.fieldRefs.upstream_model_id or spec.secretRefs.upstream_model_id)
+            - rule: "!has(self.activate) || has(self.activate.workspace_id) || (has(self.fieldRefs) && 'activate.workspace_id' in self.fieldRefs)"
+              message: spec.activate.workspace_id is required (or set it from spec.fieldRefs.activate.workspace_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
