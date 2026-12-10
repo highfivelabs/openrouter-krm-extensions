@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               name:
-                description: Policy name
                 type: string
               config:
                 type: object
@@ -59,7 +58,6 @@ spec:
                     type: object
                     properties:
                       classifier_context:
-                        description: "The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `\"Name: value\"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the "
                         type: object
                         properties:
                           auto_mode:
@@ -90,19 +88,16 @@ spec:
                         required:
                         - v
                       mode:
-                        description: "`enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`."
                         type: string
                         enum:
                         - enforce
                         - audit
                       on_error:
-                        description: When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
                         type: string
                         enum:
                         - log
                         - block
                       use_cc_style_default_rules:
-                        description: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
                         type: boolean
                   broadcast_model_armor_flagged_requests:
                     nullable: true
@@ -219,15 +214,12 @@ spec:
                     items:
                       type: string
               is_default:
-                description: Cover every workspace in the account except `opted_out_workspace_ids`. On update, `false` on the current default unsets it.
                 type: boolean
               workspace_ids:
-                description: Workspaces the policy covers when it is not the default
                 type: array
                 items:
                   type: string
               opted_out_workspace_ids:
-                description: Workspaces left out of a default policy
                 type: array
                 items:
                   type: string

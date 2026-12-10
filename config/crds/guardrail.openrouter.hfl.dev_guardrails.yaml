@@ -49,70 +49,56 @@ spec:
             type: object
             properties:
               allow_provisional_providers:
-                description: Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
                 nullable: true
                 type: boolean
               allow_safety_retention_google:
-                description: Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
                 nullable: true
                 type: boolean
               allow_safety_retention_openai:
-                description: 'Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; '
                 nullable: true
                 type: boolean
               allow_safety_retention_other:
-                description: 'Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not '
                 nullable: true
                 type: boolean
               allowed_data_regions:
-                description: Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersectio
                 nullable: true
                 type: array
                 items:
-                  description: "An OpenRouter data region: `global` (https://openrouter.ai), `europe` (https://eu.openrouter.ai), or `us` (https://us.openrouter.ai)"
                   type: string
                   enum:
                   - global
                   - europe
                   - us
               allowed_models:
-                description: Array of model identifiers (slug or canonical_slug accepted)
                 nullable: true
                 type: array
                 items:
                   type: string
               allowed_providers:
-                description: List of allowed provider IDs
                 nullable: true
                 type: array
                 items:
                   type: string
               content_filter_builtins:
-                description: Builtin content filters to apply. Every builtin slug supports "block", "redact", and the detect-only "flag" action.
                 nullable: true
                 type: array
                 items:
-                  description: A builtin content filter entry for create/update requests. Labels are system-assigned and cannot be set by the caller.
                   type: object
                   properties:
                     action:
-                      description: Action taken when the builtin filter triggers
                       type: string
                       enum:
                       - redact
                       - block
                       - flag
                     label:
-                      description: "Deprecated: labels are system-assigned and cannot be set by the caller. Accepted for backward compatibility but silently ignored."
                       type: string
                     scan_scope:
-                      description: Which message roles to scan for prompt injection. Only applies to the regex-prompt-injection builtin. Defaults to all_messages.
                       type: string
                       enum:
                       - user_only
                       - all_messages
                     slug:
-                      description: The builtin filter identifier
                       type: string
                       enum:
                       - email
@@ -128,102 +114,79 @@ spec:
                   - action
                   - slug
               content_filters:
-                description: Custom regex content filters to apply to request messages
                 nullable: true
                 type: array
                 items:
-                  description: A custom regex content filter that scans request messages for matching patterns.
                   type: object
                   properties:
                     action:
-                      description: Action taken when the pattern matches
                       type: string
                       enum:
                       - redact
                       - block
                       - flag
                     label:
-                      description: Optional label used in redaction placeholders or error messages
                       nullable: true
                       type: string
                     pattern:
-                      description: A regex pattern to match against request content
                       type: string
                   required:
                   - action
                   - pattern
               description:
-                description: Description of the guardrail
                 nullable: true
                 type: string
               enable_free_model_publication:
-                description: Whether this guardrail allows free endpoints that publish prompts.
                 nullable: true
                 type: boolean
               enable_free_model_training:
-                description: Whether this guardrail allows free endpoints that train on request data.
                 nullable: true
                 type: boolean
               enable_paid_model_training:
-                description: Whether this guardrail allows paid endpoints that train on request data.
                 nullable: true
                 type: boolean
               enforce_first_party_harness_models:
-                description: "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
                 nullable: true
                 type: boolean
               enforce_zdr:
-                description: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
                 nullable: true
                 type: boolean
               enforce_zdr_anthropic:
-                description: Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
                 nullable: true
                 type: boolean
               enforce_zdr_google:
-                description: Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
                 nullable: true
                 type: boolean
               enforce_zdr_openai:
-                description: Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.
                 nullable: true
                 type: boolean
               enforce_zdr_other:
-                description: Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
                 nullable: true
                 type: boolean
               enforce_zdr_xai:
-                description: Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
                 nullable: true
                 type: boolean
               ignored_models:
-                description: Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
                 nullable: true
                 type: array
                 items:
                   type: string
               ignored_providers:
-                description: List of provider IDs to exclude from routing
                 nullable: true
                 type: array
                 items:
                   type: string
               include_byok_in_budgets:
-                description: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
                 type: boolean
               limit_usd:
-                description: "Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400."
                 nullable: true
                 type: number
               name:
-                description: Name for the new guardrail
                 type: string
               reset_interval:
-                description: Interval at which the limit resets (daily, weekly, monthly)
                 nullable: true
                 type: string
               workspace_id:
-                description: 'The workspace to create the guardrail in. When omitted, an organization management key creates the guardrail in the default workspace (a 400 if that default has been deleted, so pass `workspace_id` explicitly) and a workspace-scoped key creates it in its own workspace. A workspace-scoped key gets a 403 for any other workspace. This only places the guardrail in the workspace; the created guardrail '
                 type: string
               connectionRef:
                 type: object

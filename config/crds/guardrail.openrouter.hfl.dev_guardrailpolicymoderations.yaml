@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               api_key_hashes:
-                description: API key hashes
                 type: array
                 items:
                   type: string
@@ -61,7 +60,6 @@ spec:
                     type: object
                     properties:
                       classifier_context:
-                        description: "The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `\"Name: value\"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the "
                         type: object
                         properties:
                           auto_mode:
@@ -88,19 +86,16 @@ spec:
                         required:
                         - v
                       mode:
-                        description: "`enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`."
                         type: string
                         enum:
                         - enforce
                         - audit
                       on_error:
-                        description: When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
                         type: string
                         enum:
                         - log
                         - block
                       use_cc_style_default_rules:
-                        description: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
                         type: boolean
                   broadcast_model_armor_flagged_requests:
                     nullable: true
@@ -211,26 +206,20 @@ spec:
                     items:
                       type: string
               is_workspace_default:
-                description: Make this the workspace default for its policy type. Defaults to `false`.
                 type: boolean
               member_ids:
-                description: Organization member user IDs
                 type: array
                 items:
                   type: string
               move_existing_assignments:
-                description: When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
                 type: boolean
               name:
-                description: Policy name
                 type: string
               opted_out_api_key_hashes:
-                description: API keys that should not inherit the policy when it is the workspace default
                 type: array
                 items:
                   type: string
               opted_out_member_ids:
-                description: Members that should not inherit the policy when it is the workspace default
                 type: array
                 items:
                   type: string
@@ -239,7 +228,6 @@ spec:
                 enum:
                 - moderation
               workspace_id:
-                description: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
                 type: string
               connectionRef:
                 type: object

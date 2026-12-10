@@ -51,7 +51,6 @@ overrides:
       workspace_id:
         type: string
         format: uuid
-        description: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         required: true
     /guardrails/policies/model-availability/{id}: *policyWorkspace
     /guardrails/policies/moderation/{id}: *policyWorkspace

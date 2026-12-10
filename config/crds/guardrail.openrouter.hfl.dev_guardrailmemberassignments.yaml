@@ -51,9 +51,7 @@ spec:
               guardrail_id:
                 type: string
                 format: uuid
-                description: The unique identifier of the guardrail
               user_id:
-                description: Clerk user ID of the assigned member
                 type: string
               connectionRef:
                 type: object

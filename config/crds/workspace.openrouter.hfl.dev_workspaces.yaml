@@ -49,23 +49,18 @@ spec:
             type: object
             properties:
               default_image_model:
-                description: Default image model for this workspace
                 nullable: true
                 type: string
               default_provider_sort:
-                description: Default provider sort preference (price, throughput, latency, exacto)
                 nullable: true
                 type: string
               default_text_model:
-                description: Default text model for this workspace
                 nullable: true
                 type: string
               description:
-                description: Description of the workspace
                 nullable: true
                 type: string
               disabled_server_tools:
-                description: OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
                 nullable: true
                 type: array
                 items:
@@ -85,28 +80,21 @@ spec:
                   - openrouter:web_fetch
                   - openrouter:web_search
               io_logging_api_key_ids:
-                description: "Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard."
                 nullable: true
                 type: array
                 items:
                   type: integer
               io_logging_sampling_rate:
-                description: "Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard."
                 type: number
               is_data_discount_logging_enabled:
-                description: "Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard."
                 type: boolean
               is_observability_broadcast_enabled:
-                description: Whether broadcast is enabled
                 type: boolean
               is_observability_io_logging_enabled:
-                description: "Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard."
                 type: boolean
               name:
-                description: Name for the new workspace
                 type: string
               slug:
-                description: URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
                 type: string
               connectionRef:
                 type: object

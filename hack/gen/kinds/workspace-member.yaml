@@ -17,12 +17,10 @@ params:
   workspace_id:
     type: string
     minLength: 1
-    description: The workspace ID (UUID) or slug
 fields:
   user_id:
     type: string
     minLength: 1
-    description: Clerk user ID of the member
 required: [user_id]
 id: user_id
 sample:

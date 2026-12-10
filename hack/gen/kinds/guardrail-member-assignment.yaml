@@ -18,12 +18,10 @@ params:
   guardrail_id:
     type: string
     format: uuid
-    description: The unique identifier of the guardrail
 fields:
   user_id:
     type: string
     minLength: 1
-    description: Clerk user ID of the assigned member
 required: [user_id]
 id: user_id
 sample:

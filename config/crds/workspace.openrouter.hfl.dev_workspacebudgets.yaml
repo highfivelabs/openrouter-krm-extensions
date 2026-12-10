@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {interval} in /workspaces/{workspace_ref}/budgets/{interval}.
               include_byok_in_budgets:
-                description: "Whether to include BYOK (bring-your-own-key) spend when enforcing the workspace's budgets. This is a workspace-wide setting: it applies to every budget interval (daily, weekly, monthly, and lifetime), not just the interval being upserted in this request. Omit to leave the current setting unchanged."
                 type: boolean
               limit_usd:
-                description: Spending limit in USD. Must be greater than 0.
                 type: number
               connectionRef:
                 type: object
