@@ -154,13 +154,7 @@ spec:
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-3 of the 23 Terraform gap types have no kind: 3 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`).
-
-| Terraform | Status | Why |
-| --- | --- | --- |
-| `openrouter_guardrail_policy_api_key_assignment` | draft `GuardrailPolicyApiKeyAssignment` | PUT /guardrails/policies/assignments/api-keys/{hash} assigns (assigned: true) and unassigns (assigned: false) one policy, and requires expected_assignment, the state the GET answered ({opted_out, policy_ids, workspace_default_policy_ids}); it fails with 409 if that changed. An update can send it ({current.*} in a request template), but a delete's request is filled without the current resource, so the unassign cannot. |
-| `openrouter_guardrail_policy_member_assignment` | draft `GuardrailPolicyMemberAssignment` | As openrouter_guardrail_policy_api_key_assignment, at /guardrails/policies/assignments/members/{member_id}. |
-| `openrouter_workspace_default_guardrail` | draft `WorkspaceDefaultGuardrail` | The default guardrail is named only by a workspace's default_guardrail_id (GET /workspaces/{id}), then changed with PATCH /guardrails/{id} and never deleted. Adopting it needs its ID from one object's field; overrides.adopt finds the ID in a list. |
+Every one of the 23 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 ## For agents (MCP)

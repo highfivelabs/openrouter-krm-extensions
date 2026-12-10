@@ -10,7 +10,9 @@ resources:
 - guardrail.openrouter.hfl.dev_guardrailpolicyaccountbudgets.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicyaccountmodelavailabilities.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicyaccountmoderations.yaml
+- guardrail.openrouter.hfl.dev_guardrailpolicyapikeyassignments.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicybudgets.yaml
+- guardrail.openrouter.hfl.dev_guardrailpolicymemberassignments.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicymodelavailabilities.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicymoderations.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicyscimgroupassignments.yaml
@@ -21,5 +23,6 @@ resources:
 - scim.openrouter.hfl.dev_scimgroupmappings.yaml
 - scim.openrouter.hfl.dev_scimorganizationrolemappings.yaml
 - workspace.openrouter.hfl.dev_workspacebudgets.yaml
+- workspace.openrouter.hfl.dev_workspacedefaultguardrails.yaml
 - workspace.openrouter.hfl.dev_workspacemembers.yaml
 - workspace.openrouter.hfl.dev_workspaces.yaml

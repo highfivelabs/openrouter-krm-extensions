@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: guardrailpolicymemberassignments.guardrail.openrouter.hfl.dev
+  name: guardrailpolicyapikeyassignments.guardrail.openrouter.hfl.dev
   annotations:
-    hfl.dev/terraform: openrouter_guardrail_policy_member_assignment
-    hfl.dev/api-path: /guardrails/policies/assignments/members/{member_id}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: openrouter_guardrail_policy_api_key_assignment
+    hfl.dev/api-path: PUT /guardrails/policies/assignments/api-keys/{hash}; GET /guardrails/policies/assignments/api-keys/{hash}; PUT /guardrails/policies/assignments/api-keys/{hash}
+    hfl.dev/readiness: fake
 spec:
   group: guardrail.openrouter.hfl.dev
   scope: Namespaced
   names:
-    kind: GuardrailPolicyMemberAssignment
-    listKind: GuardrailPolicyMemberAssignmentList
-    plural: guardrailpolicymemberassignments
-    singular: guardrailpolicymemberassignment
+    kind: GuardrailPolicyApiKeyAssignment
+    listKind: GuardrailPolicyApiKeyAssignmentList
+    plural: guardrailpolicyapikeyassignments
+    singular: guardrailpolicyapikeyassignment
     categories:
     - hfl
     - openrouter
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "GuardrailPolicyMemberAssignment: DRAFT for Terraform's openrouter_guardrail_policy_member_assignment, not reconciled (no controller runs for it). Open items: known blocker: As openrouter_guardrail_policy_api_key_assignment, at /guardrails/policies/assignments/members/{member_id}."
+        description: "GuardrailPolicyApiKeyAssignment: assoc resource at PUT /guardrails/policies/assignments/api-keys/{hash}; GET /guardrails/policies/assignments/api-keys/{hash}; PUT /guardrails/policies/assignments/api-keys/{hash}. Terraform equivalent: openrouter_guardrail_policy_api_key_assignment. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,14 +48,9 @@ spec:
           spec:
             type: object
             properties:
-              member_id:
-                type: string
-                description: Fills {member_id} in the API path; Terraform's member_id.
-              policy_id:
-                description: Policy ID
+              hash:
                 type: string
               policy_type:
-                description: Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.
                 type: string
                 enum:
                 - budget
@@ -63,31 +58,9 @@ spec:
                 - moderation
                 - rate_limit
               workspace_id:
-                description: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
                 type: string
-              assigned:
-                description: "`true` assigns the policy to the subject, `false` removes it"
-                type: boolean
-              expected_assignment:
-                type: object
-                properties:
-                  opted_out:
-                    description: Whether the subject is opted out of the workspace default
-                    type: boolean
-                  policy_ids:
-                    description: Policies of this type assigned directly to the subject
-                    type: array
-                    items:
-                      type: string
-                  workspace_default_policy_ids:
-                    description: Workspace default policies of this type the subject inherits
-                    type: array
-                    items:
-                      type: string
-                required:
-                - opted_out
-                - policy_ids
-                - workspace_default_policy_ids
+              policy_id:
+                type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -127,12 +100,15 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - assigned
-            - expected_assignment
-            - member_id
-            - policy_id
-            - policy_type
+            x-kubernetes-validations:
+            - rule: has(self.hash) || (has(self.fieldRefs) && 'hash' in self.fieldRefs)
+              message: spec.hash is required (or set it from spec.fieldRefs.hash)
+            - rule: has(self.policy_id) || (has(self.fieldRefs) && 'policy_id' in self.fieldRefs) || (has(self.secretRefs) && 'policy_id' in self.secretRefs)
+              message: spec.policy_id is required (or set it from spec.fieldRefs.policy_id or spec.secretRefs.policy_id)
+            - rule: has(self.policy_type) || (has(self.fieldRefs) && 'policy_type' in self.fieldRefs)
+              message: spec.policy_type is required (or set it from spec.fieldRefs.policy_type)
+            - rule: has(self.workspace_id) || (has(self.fieldRefs) && 'workspace_id' in self.fieldRefs)
+              message: spec.workspace_id is required (or set it from spec.fieldRefs.workspace_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

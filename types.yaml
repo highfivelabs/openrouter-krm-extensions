@@ -737,6 +737,145 @@ kinds:
     is_synced: false
     is_workspace_default_synced: false
   readiness: fake
+- kind: GuardrailPolicyApiKeyAssignment
+  group: guardrail.openrouter.hfl.dev
+  version: v1alpha1
+  plural: guardrailpolicyapikeyassignments
+  shape: assoc
+  create:
+    method: PUT
+    path: /guardrails/policies/assignments/api-keys/{hash}
+    request:
+      assigned: true
+      policy_id: "{policy_id}"
+      policy_type: "{policy_type}"
+      workspace_id: "{workspace_id}"
+      expected_assignment: &id001
+        opted_out: "{current.opted_out}"
+        policy_ids: "{current.policy_ids}"
+        workspace_default_policy_ids: "{current.workspace_default_policy_ids}"
+  read:
+    method: GET
+    path: /guardrails/policies/assignments/api-keys/{hash}
+    query:
+      policy_type: "{policy_type}"
+      workspace_id: "{workspace_id}"
+  delete:
+    method: PUT
+    path: /guardrails/policies/assignments/api-keys/{hash}
+    request:
+      assigned: false
+      policy_id: "{policy_id}"
+      policy_type: "{policy_type}"
+      workspace_id: "{workspace_id}"
+      expected_assignment: *id001
+  link:
+    at: policy_ids
+    field: policy_id
+  params:
+  - name: hash
+    field: hash
+  - name: policy_type
+    field: policy_type
+    inBody: true
+  - name: workspace_id
+    field: workspace_id
+    inBody: true
+  envelope: data
+  terraform:
+  - openrouter_guardrail_policy_api_key_assignment
+  sample:
+    hash: example-hash
+    policy_type: budget
+    workspace_id: 0df9e665-d932-4000-8000-000000000001
+    policy_id: example-policy-id
+  readiness: fake
+- kind: GuardrailPolicyMemberAssignment
+  group: guardrail.openrouter.hfl.dev
+  version: v1alpha1
+  plural: guardrailpolicymemberassignments
+  shape: assoc
+  create:
+    method: PUT
+    path: /guardrails/policies/assignments/members/{member_id}
+    request:
+      assigned: true
+      policy_id: "{policy_id}"
+      policy_type: "{policy_type}"
+      workspace_id: "{workspace_id}"
+      expected_assignment: &id002
+        opted_out: "{current.opted_out}"
+        policy_ids: "{current.policy_ids}"
+        workspace_default_policy_ids: "{current.workspace_default_policy_ids}"
+  read:
+    method: GET
+    path: /guardrails/policies/assignments/members/{member_id}
+    query:
+      policy_type: "{policy_type}"
+      workspace_id: "{workspace_id}"
+  delete:
+    method: PUT
+    path: /guardrails/policies/assignments/members/{member_id}
+    request:
+      assigned: false
+      policy_id: "{policy_id}"
+      policy_type: "{policy_type}"
+      workspace_id: "{workspace_id}"
+      expected_assignment: *id002
+  link:
+    at: policy_ids
+    field: policy_id
+  params:
+  - name: member_id
+    field: member_id
+  - name: policy_type
+    field: policy_type
+    inBody: true
+  - name: workspace_id
+    field: workspace_id
+    inBody: true
+  envelope: data
+  terraform:
+  - openrouter_guardrail_policy_member_assignment
+  sample:
+    member_id: example-member-id
+    policy_type: budget
+    workspace_id: 0df9e665-d932-4000-8000-000000000001
+    policy_id: example-policy-id
+  readiness: fake
+- kind: WorkspaceDefaultGuardrail
+  group: workspace.openrouter.hfl.dev
+  version: v1alpha1
+  plural: workspacedefaultguardrails
+  shape: crud
+  read:
+    method: GET
+    path: /guardrails/{id}
+  update:
+    method: PATCH
+    path: /guardrails/{id}
+  params:
+  - name: workspace_id
+    field: workspace_id
+  id:
+    param: id
+    from: id
+  adopt:
+    method: GET
+    path: /workspaces/{workspace_id}
+    match: {}
+    find:
+      list: data
+    id: default_guardrail_id
+  envelope: data
+  forget: A workspace's default guardrail is there when the workspace is; deleting the object leaves it as it is
+  terraform:
+  - openrouter_workspace_default_guardrail
+  sample:
+    workspace_id: 0df9e665-d932-4000-8000-000000000001
+    limit_usd: 50
+    reset_interval: monthly
+  readiness: fake
 - kind: WorkspaceMember
   group: workspace.openrouter.hfl.dev
   version: v1alpha1
@@ -778,112 +917,3 @@ kinds:
     role: member
     created_at: '2025-08-24T10:30:00Z'
   readiness: fake
-- kind: GuardrailPolicyApiKeyAssignment
-  group: guardrail.openrouter.hfl.dev
-  version: v1alpha1
-  plural: guardrailpolicyapikeyassignments
-  shape: settings
-  read:
-    method: GET
-    path: /guardrails/policies/assignments/api-keys/{hash}
-  update:
-    method: PUT
-    path: /guardrails/policies/assignments/api-keys/{hash}
-  params:
-  - name: hash
-    field: hash
-  terraform:
-  - openrouter_guardrail_policy_api_key_assignment
-  sample:
-    assigned: true
-    expected_assignment:
-      opted_out: true
-      policy_ids: []
-      workspace_default_policy_ids: []
-    hash: example-hash
-    keyHash: example-keyHash
-    policy_id: example-policy-id
-    policy_type: budget
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: PUT /guardrails/policies/assignments/api-keys/{hash} assigns (assigned: true) and unassigns (assigned: false) one policy, and requires expected_assignment, the state the GET answered ({opted_out, policy_ids, workspace_default_policy_ids}); it fails with 409 if that changed. An update can send it ({current.*} in a request template), but a delete's request is filled without the current resource, so the unassign cannot."
-    - "fields from Terraform schema; confirm against API: keyHash"
-    candidates:
-    - GET POST /guardrails/{id}/assignments/keys
-    - GET /guardrails/assignments/keys
-    - GET PUT /guardrails/policies/assignments/members/{member_id}
-    - POST /guardrails/{id}/assignments/keys/remove
-    - GET /guardrails/policies/assignments/scim-groups
-- kind: GuardrailPolicyMemberAssignment
-  group: guardrail.openrouter.hfl.dev
-  version: v1alpha1
-  plural: guardrailpolicymemberassignments
-  shape: settings
-  read:
-    method: GET
-    path: /guardrails/policies/assignments/members/{member_id}
-  update:
-    method: PUT
-    path: /guardrails/policies/assignments/members/{member_id}
-  params:
-  - name: member_id
-    field: member_id
-  terraform:
-  - openrouter_guardrail_policy_member_assignment
-  sample:
-    assigned: true
-    expected_assignment:
-      opted_out: true
-      policy_ids: []
-      workspace_default_policy_ids: []
-    member_id: example-member-id
-    policy_id: example-policy-id
-    policy_type: budget
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: As openrouter_guardrail_policy_api_key_assignment, at /guardrails/policies/assignments/members/{member_id}."
-    candidates:
-    - GET POST /guardrails/{id}/assignments/members
-    - GET /guardrails/assignments/members
-    - GET PUT /guardrails/policies/assignments/api-keys/{hash}
-    - POST /guardrails/{id}/assignments/members/remove
-    - GET /guardrails/policies/assignments/scim-groups
-- kind: WorkspaceDefaultGuardrail
-  group: workspace.openrouter.hfl.dev
-  version: v1alpha1
-  plural: workspacedefaultguardrails
-  shape: crud
-  create:
-    method: POST
-    path: /guardrails
-  read:
-    method: GET
-    path: /guardrails/{id}
-  update:
-    method: PATCH
-    path: /guardrails/{id}
-  delete:
-    method: DELETE
-    path: /guardrails/{id}
-  params:
-  - name: id
-    field: id
-  terraform:
-  - openrouter_workspace_default_guardrail
-  sample:
-    id: example-id
-    name: example-name
-    workspace_id: example-workspace-id
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The default guardrail is named only by a workspace's default_guardrail_id (GET /workspaces/{id}), then changed with PATCH /guardrails/{id} and never deleted. Adopting it needs its ID from one object's field; overrides.adopt finds the ID in a list."
-    - "path: the best match /guardrails lacks the words default, workspace; confirm it is this resource"
-    - "path: /guardrails/{id} is Guardrail's already; a second kind there needs overrides.map or creates"
-    candidates:
-    - GET POST /workspaces
-    - GET PATCH DELETE /workspaces/{id}
-    - GET /workspaces/{workspace_ref}/budgets
-    - GET PUT DELETE /workspaces/{workspace_ref}/budgets/{interval}

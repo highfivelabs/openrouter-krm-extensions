@@ -1,0 +1,53 @@
+# A workspace's default guardrail: there when the workspace is, named only by
+# the workspace's default_guardrail_id (GET /workspaces/{id}), changed with
+# PATCH /guardrails/{id} and never deleted. Sources: the pinned spec
+# (GetWorkspace, GetGuardrail, UpdateGuardrail).
+terraform: [openrouter_workspace_default_guardrail]
+kind: WorkspaceDefaultGuardrail
+group: workspace
+shape: crud
+params:
+  workspace_id:
+    type: string
+fields:
+  allow_provisional_providers: {"type": "boolean", "description": "Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.", "nullable": true}
+  allow_safety_retention_google: {"type": "boolean", "description": "Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.", "nullable": true}
+  allow_safety_retention_openai: {"type": "boolean", "description": "Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.", "nullable": true}
+  allow_safety_retention_other: {"type": "boolean", "description": "Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.", "nullable": true}
+  allowed_data_regions: {"type": "array", "items": {"type": "string"}, "description": "Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.", "nullable": true}
+  allowed_models: {"type": "array", "items": {"type": "string"}, "description": "Array of model identifiers (slug or canonical_slug accepted)", "nullable": true}
+  allowed_providers: {"type": "array", "items": {"type": "string"}, "description": "New list of allowed provider IDs", "nullable": true}
+  content_filter_builtins: {"type": "array", "items": {"type": "object", "x-kubernetes-preserve-unknown-fields": true}, "description": "Builtin content filters to apply. Set to null to remove. Every builtin slug supports \"block\", \"redact\", and the detect-only \"flag\" action.", "nullable": true}
+  content_filters: {"type": "array", "items": {"type": "object", "x-kubernetes-preserve-unknown-fields": true}, "description": "Custom regex content filters to apply. Set to null to remove.", "nullable": true}
+  description: {"type": "string", "description": "New description for the guardrail", "nullable": true}
+  enable_free_model_publication: {"type": "boolean", "description": "Whether this guardrail allows free endpoints that publish prompts.", "nullable": true}
+  enable_free_model_training: {"type": "boolean", "description": "Whether this guardrail allows free endpoints that train on request data.", "nullable": true}
+  enable_paid_model_training: {"type": "boolean", "description": "Whether this guardrail allows paid endpoints that train on request data.", "nullable": true}
+  enforce_first_party_harness_models: {"type": "boolean", "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.", "nullable": true}
+  enforce_zdr: {"type": "boolean", "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.", "nullable": true}
+  enforce_zdr_anthropic: {"type": "boolean", "description": "Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.", "nullable": true}
+  enforce_zdr_google: {"type": "boolean", "description": "Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.", "nullable": true}
+  enforce_zdr_openai: {"type": "boolean", "description": "Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.", "nullable": true}
+  enforce_zdr_other: {"type": "boolean", "description": "Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.", "nullable": true}
+  enforce_zdr_xai: {"type": "boolean", "description": "Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.", "nullable": true}
+  ignored_models: {"type": "array", "items": {"type": "string"}, "description": "Array of model identifiers to exclude from routing (slug or canonical_slug accepted)", "nullable": true}
+  ignored_providers: {"type": "array", "items": {"type": "string"}, "description": "List of provider IDs to exclude from routing", "nullable": true}
+  include_byok_in_budgets: {"type": "boolean", "description": "Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Omit to leave unchanged."}
+  limit_usd: {"type": "number", "description": "New spending limit in USD", "nullable": true}
+  name: {"type": "string", "description": "New name for the guardrail"}
+  reset_interval: {"type": "string", "enum": ["daily", "weekly", "monthly"], "description": "Interval at which the limit resets (daily, weekly, monthly)", "nullable": true}
+required: []
+forget: A workspace's default guardrail is there when the workspace is; deleting the object leaves it as it is
+envelope: data
+adopt: {path: "/workspaces/{workspace_id}", list: data, id: default_guardrail_id}
+id: id
+read:
+  method: GET
+  path: /guardrails/{id}
+update:
+  method: PATCH
+  path: /guardrails/{id}
+sample:
+  workspace_id: 0df9e665-d932-4000-8000-000000000001
+  limit_usd: 50
+  reset_interval: monthly

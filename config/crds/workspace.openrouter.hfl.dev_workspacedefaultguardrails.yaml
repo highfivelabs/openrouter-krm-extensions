@@ -5,8 +5,8 @@ metadata:
   name: workspacedefaultguardrails.workspace.openrouter.hfl.dev
   annotations:
     hfl.dev/terraform: openrouter_workspace_default_guardrail
-    hfl.dev/api-path: /guardrails/{id}
-    hfl.dev/readiness: draft
+    hfl.dev/api-path: GET /guardrails/{id}; PATCH /guardrails/{id}
+    hfl.dev/readiness: fake
 spec:
   group: workspace.openrouter.hfl.dev
   scope: Namespaced
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "WorkspaceDefaultGuardrail: DRAFT for Terraform's openrouter_workspace_default_guardrail, not reconciled (no controller runs for it). Open items: known blocker: The default guardrail is named only by a workspace's default_guardrail_id (GET /workspaces/{id}), then changed with PATCH /guardrails/{id} and never deleted. Adopting it needs its ID from one object's field; overrides.adopt finds the ID in a list.; path: the best match /guardrails lacks the words default, workspace; confirm it is this resource; path: /guardrails/{id} is Guardrail's already; a second kind there needs overrides.map or creates"
+        description: "WorkspaceDefaultGuardrail: crud resource at GET /guardrails/{id}; PATCH /guardrails/{id}. Terraform equivalent: openrouter_workspace_default_guardrail. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,9 +48,8 @@ spec:
           spec:
             type: object
             properties:
-              id:
+              workspace_id:
                 type: string
-                description: Fills {id} in the API path.
               allow_provisional_providers:
                 description: Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
                 nullable: true
@@ -72,12 +71,7 @@ spec:
                 nullable: true
                 type: array
                 items:
-                  description: "An OpenRouter data region: `global` (https://openrouter.ai), `europe` (https://eu.openrouter.ai), or `us` (https://us.openrouter.ai)"
                   type: string
-                  enum:
-                  - global
-                  - europe
-                  - us
               allowed_models:
                 description: Array of model identifiers (slug or canonical_slug accepted)
                 nullable: true
@@ -85,76 +79,29 @@ spec:
                 items:
                   type: string
               allowed_providers:
-                description: List of allowed provider IDs
+                description: New list of allowed provider IDs
                 nullable: true
                 type: array
                 items:
                   type: string
               content_filter_builtins:
-                description: Builtin content filters to apply. Every builtin slug supports "block", "redact", and the detect-only "flag" action.
+                description: Builtin content filters to apply. Set to null to remove. Every builtin slug supports "block", "redact", and the detect-only "flag" action.
                 nullable: true
                 type: array
                 items:
-                  description: A builtin content filter entry for create/update requests. Labels are system-assigned and cannot be set by the caller.
                   type: object
-                  properties:
-                    action:
-                      description: Action taken when the builtin filter triggers
-                      type: string
-                      enum:
-                      - redact
-                      - block
-                      - flag
-                    label:
-                      description: "Deprecated: labels are system-assigned and cannot be set by the caller. Accepted for backward compatibility but silently ignored."
-                      type: string
-                    scan_scope:
-                      description: Which message roles to scan for prompt injection. Only applies to the regex-prompt-injection builtin. Defaults to all_messages.
-                      type: string
-                      enum:
-                      - user_only
-                      - all_messages
-                    slug:
-                      description: The builtin filter identifier
-                      type: string
-                      enum:
-                      - email
-                      - phone
-                      - ssn
-                      - credit-card
-                      - ip-address
-                      - secrets
-                      - person-name
-                      - address
-                      - regex-prompt-injection
-                  required:
-                  - action
-                  - slug
+                  x-kubernetes-preserve-unknown-fields: true
               content_filters:
-                description: Custom regex content filters to apply to request messages
+                description: Custom regex content filters to apply. Set to null to remove.
                 nullable: true
                 type: array
                 items:
-                  description: A custom regex content filter that scans request messages for matching patterns.
                   type: object
-                  properties:
-                    action:
-                      description: Action taken when the pattern matches
-                      type: string
-                      enum:
-                      - redact
-                      - block
-                      - flag
-                    label:
-                      description: Optional label used in redaction placeholders or error messages
-                      nullable: true
-                      type: string
-                    pattern:
-                      description: A regex pattern to match against request content
-                      type: string
-                  required:
-                  - action
-                  - pattern
+                  x-kubernetes-preserve-unknown-fields: true
+              description:
+                description: New description for the guardrail
+                nullable: true
+                type: string
               enable_free_model_publication:
                 description: Whether this guardrail allows free endpoints that publish prompts.
                 nullable: true
@@ -169,6 +116,10 @@ spec:
                 type: boolean
               enforce_first_party_harness_models:
                 description: "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
+                nullable: true
+                type: boolean
+              enforce_zdr:
+                description: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
                 nullable: true
                 type: boolean
               enforce_zdr_anthropic:
@@ -204,22 +155,23 @@ spec:
                 items:
                   type: string
               include_byok_in_budgets:
-                description: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
+                description: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Omit to leave unchanged.
                 type: boolean
               limit_usd:
-                description: "Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400."
+                description: New spending limit in USD
                 nullable: true
                 type: number
+              name:
+                description: New name for the guardrail
+                type: string
               reset_interval:
                 description: Interval at which the limit resets (daily, weekly, monthly)
                 nullable: true
                 type: string
-              workspace_id:
-                description: 'The workspace to create the guardrail in. When omitted, an organization management key creates the guardrail in the default workspace (a 400 if that default has been deleted, so pass `workspace_id` explicitly) and a workspace-scoped key creates it in its own workspace. A workspace-scoped key gets a 403 for any other workspace. This only places the guardrail in the workspace; the created guardrail '
-                type: string
-              name:
-                description: Name for the new guardrail
-                type: string
+                enum:
+                - daily
+                - weekly
+                - monthly
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -259,10 +211,9 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - id
-            - name
-            - workspace_id
+            x-kubernetes-validations:
+            - rule: has(self.workspace_id) || (has(self.fieldRefs) && 'workspace_id' in self.fieldRefs)
+              message: spec.workspace_id is required (or set it from spec.fieldRefs.workspace_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -276,7 +227,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: created_at, name, updated_at"
               conditions:
                 type: array
                 items:

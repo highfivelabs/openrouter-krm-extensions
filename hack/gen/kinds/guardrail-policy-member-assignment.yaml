@@ -1,0 +1,51 @@
+# One guardrail policy assigned to one member: PUT
+# /guardrails/policies/assignments/members/{member_id} with assigned true, and
+# false to take it off, each with expected_assignment, what the GET of the
+# same path answers just before (the API refuses the write, 409, if that has
+# changed). Read back as the GET's policy_ids.
+terraform: [openrouter_guardrail_policy_member_assignment]
+kind: GuardrailPolicyMemberAssignment
+group: guardrail
+shape: assoc
+params:
+  member_id:
+    type: string
+  policy_type:
+    type: string
+    enum: [budget, model_availability, moderation, rate_limit]
+    inBody: true
+  workspace_id:
+    type: string
+    inBody: true
+fields:
+  policy_id:
+    type: string
+required: [policy_id]
+envelope: data
+link: {at: policy_ids, field: policy_id}
+create:
+  method: PUT
+  path: /guardrails/policies/assignments/members/{member_id}
+  request:
+    assigned: true
+    policy_id: "{policy_id}"
+    policy_type: "{policy_type}"
+    workspace_id: "{workspace_id}"
+    expected_assignment: &expected
+      opted_out: "{current.opted_out}"
+      policy_ids: "{current.policy_ids}"
+      workspace_default_policy_ids: "{current.workspace_default_policy_ids}"
+read:
+  method: GET
+  path: /guardrails/policies/assignments/members/{member_id}
+  query: {policy_type: "{policy_type}", workspace_id: "{workspace_id}"}
+delete:
+  method: PUT
+  path: /guardrails/policies/assignments/members/{member_id}
+  request:
+    assigned: false
+    policy_id: "{policy_id}"
+    policy_type: "{policy_type}"
+    workspace_id: "{workspace_id}"
+    expected_assignment: *expected
+sample: {member_id: example-member-id, policy_type: budget, workspace_id: 0df9e665-d932-4000-8000-000000000001, policy_id: example-policy-id}
