@@ -229,6 +229,7 @@ spec:
                 - moderation
               workspace_id:
                 type: string
+                description: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

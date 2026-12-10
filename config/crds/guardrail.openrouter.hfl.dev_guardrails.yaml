@@ -151,6 +151,7 @@ spec:
               enforce_zdr:
                 nullable: true
                 type: boolean
+                description: "Deprecated: use the per-provider enforce_zdr_* fields. A value here is copied into the ones left unset."
               enforce_zdr_anthropic:
                 nullable: true
                 type: boolean
@@ -181,6 +182,7 @@ spec:
               limit_usd:
                 nullable: true
                 type: number
+                description: "Spending limit in USD. Set it together with reset_interval: one without the other is refused."
               name:
                 type: string
               reset_interval:
@@ -188,6 +190,7 @@ spec:
                 type: string
               workspace_id:
                 type: string
+                description: Where the guardrail is created; omitted, an organization management key uses the default workspace.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

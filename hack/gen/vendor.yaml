@@ -70,3 +70,17 @@ overrides:
   # other keys.
   deleteBody:
     /guardrails/policies/assignments/scim-groups/{mapping_id}: {method: PATCH, body: {budget: null, model_availability: null, moderation: null}}
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  Guardrail:
+    spec.limit_usd: 'Spending limit in USD. Set it together with reset_interval: one without the other is refused.'
+    spec.enforce_zdr: 'Deprecated: use the per-provider enforce_zdr_* fields. A value here is copied into the ones left unset.'
+    spec.workspace_id: Where the guardrail is created; omitted, an organization management key uses the default workspace.
+  GuardrailPolicyBudget:
+    spec.workspace_id: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
+  GuardrailPolicyModelAvailability:
+    spec.workspace_id: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
+  GuardrailPolicyModeration:
+    spec.workspace_id: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
