@@ -9,7 +9,6 @@ shape: crud
 envelope: data
 fields:
   name:
-    description: Policy name
     maxLength: 255
     minLength: 1
     type: string
@@ -34,17 +33,13 @@ fields:
     - include_byok_in_budgets
     type: object
   is_default:
-    description: Cover every workspace in the account except `opted_out_workspace_ids`. On update, `false`
-      on the current default unsets it.
     type: boolean
   workspace_ids:
-    description: Workspaces the policy covers when it is not the default
     items:
       format: uuid
       type: string
     type: array
   opted_out_workspace_ids:
-    description: Workspaces left out of a default policy
     items:
       format: uuid
       type: string

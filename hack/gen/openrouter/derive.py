@@ -37,7 +37,8 @@ TYPES = {
                    {"content_filter_blocks_requests": True}),
 }
 FIELDS = ["name", "config", "is_default", "workspace_ids", "opted_out_workspace_ids"]
-KEEP = {"type", "description", "enum", "format", "items", "properties", "required", "minimum", "maximum",
+# No description: the vendor's prose is never committed (HFL-1167).
+KEEP = {"type", "enum", "format", "items", "properties", "required", "minimum", "maximum",
         "minLength", "maxLength", "minItems", "maxItems", "pattern", "nullable"}
 
 
@@ -66,12 +67,8 @@ def schema(doc, s, seen=()):
             if len(alts) == 1:
                 out = schema(doc, alts[0], seen)
                 out["nullable"] = True
-                if s.get("description"):
-                    out["description"] = s["description"]
                 return out
             out = {"type": "object", "x-kubernetes-preserve-unknown-fields": True}
-            if s.get("description"):
-                out["description"] = s["description"]
             return out
     out = {}
     for k, v in s.items():

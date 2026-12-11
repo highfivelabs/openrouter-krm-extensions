@@ -50,9 +50,7 @@ spec:
             properties:
               workspace_id:
                 type: string
-                description: The workspace ID (UUID) or slug
               user_id:
-                description: Clerk user ID of the member
                 type: string
               connectionRef:
                 type: object

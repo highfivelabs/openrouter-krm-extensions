@@ -51,9 +51,7 @@ spec:
               guardrail_id:
                 type: string
                 format: uuid
-                description: The unique identifier of the guardrail
               key_hash:
-                description: Hash of the assigned API key
                 type: string
               connectionRef:
                 type: object

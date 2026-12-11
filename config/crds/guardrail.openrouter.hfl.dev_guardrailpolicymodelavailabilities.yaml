@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               api_key_hashes:
-                description: API key hashes
                 type: array
                 items:
                   type: string
@@ -142,26 +141,20 @@ spec:
                     nullable: true
                     type: boolean
               is_workspace_default:
-                description: Make this the workspace default for its policy type. Defaults to `false`.
                 type: boolean
               member_ids:
-                description: Organization member user IDs
                 type: array
                 items:
                   type: string
               move_existing_assignments:
-                description: When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
                 type: boolean
               name:
-                description: Policy name
                 type: string
               opted_out_api_key_hashes:
-                description: API keys that should not inherit the policy when it is the workspace default
                 type: array
                 items:
                   type: string
               opted_out_member_ids:
-                description: Members that should not inherit the policy when it is the workspace default
                 type: array
                 items:
                   type: string
@@ -170,8 +163,8 @@ spec:
                 enum:
                 - model_availability
               workspace_id:
-                description: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
                 type: string
+                description: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

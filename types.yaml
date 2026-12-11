@@ -750,7 +750,7 @@ kinds:
       policy_id: "{policy_id}"
       policy_type: "{policy_type}"
       workspace_id: "{workspace_id}"
-      expected_assignment: &id001
+      expected_assignment:
         opted_out: "{current.opted_out}"
         policy_ids: "{current.policy_ids}"
         workspace_default_policy_ids: "{current.workspace_default_policy_ids}"
@@ -768,7 +768,10 @@ kinds:
       policy_id: "{policy_id}"
       policy_type: "{policy_type}"
       workspace_id: "{workspace_id}"
-      expected_assignment: *id001
+      expected_assignment:
+        opted_out: "{current.opted_out}"
+        policy_ids: "{current.policy_ids}"
+        workspace_default_policy_ids: "{current.workspace_default_policy_ids}"
   link:
     at: policy_ids
     field: policy_id
@@ -803,7 +806,7 @@ kinds:
       policy_id: "{policy_id}"
       policy_type: "{policy_type}"
       workspace_id: "{workspace_id}"
-      expected_assignment: &id002
+      expected_assignment:
         opted_out: "{current.opted_out}"
         policy_ids: "{current.policy_ids}"
         workspace_default_policy_ids: "{current.workspace_default_policy_ids}"
@@ -821,7 +824,10 @@ kinds:
       policy_id: "{policy_id}"
       policy_type: "{policy_type}"
       workspace_id: "{workspace_id}"
-      expected_assignment: *id002
+      expected_assignment:
+        opted_out: "{current.opted_out}"
+        policy_ids: "{current.policy_ids}"
+        workspace_default_policy_ids: "{current.workspace_default_policy_ids}"
   link:
     at: policy_ids
     field: policy_id

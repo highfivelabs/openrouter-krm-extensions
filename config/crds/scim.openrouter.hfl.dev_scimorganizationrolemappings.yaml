@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               role:
-                description: Organization role granted to members of the mapped SCIM group.
                 type: string
                 enum:
                 - admin

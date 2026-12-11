@@ -51,7 +51,6 @@ overrides:
       workspace_id:
         type: string
         format: uuid
-        description: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         required: true
     /guardrails/policies/model-availability/{id}: *policyWorkspace
     /guardrails/policies/moderation/{id}: *policyWorkspace
@@ -71,3 +70,30 @@ overrides:
   # other keys.
   deleteBody:
     /guardrails/policies/assignments/scim-groups/{mapping_id}: {method: PATCH, body: {budget: null, model_availability: null, moderation: null}}
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  Guardrail:
+    spec.limit_usd: 'Spending limit in USD. Set it together with reset_interval: one without the other is refused.'
+    spec.enforce_zdr: 'Deprecated: use the per-provider enforce_zdr_* fields. A value here is copied into the ones left unset.'
+    spec.workspace_id: Where the guardrail is created. Omitted, an organization management key uses the default workspace (400 if it was deleted) and a workspace key uses its own; a workspace key gets 403 elsewhere.
+    spec.allowed_data_regions: Allowed ingress regions (global, europe, us); null allows any. Guardrails that apply together intersect.
+  GuardrailPolicyBudget:
+    spec.workspace_id: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
+  GuardrailPolicyModelAvailability:
+    spec.workspace_id: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
+  GuardrailPolicyModeration:
+    spec.workspace_id: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
+  WorkspaceBudget:
+    spec.include_byok_in_budgets: Counts BYOK spend against budgets. Applies to the whole workspace and every interval, not just this budget. Unset keeps the current value.
+  ApiKey:
+    spec.external.api_key: Your own key, at least 32 characters and hard to guess. Only a hash is stored; it can't be read back.
+  ByokKey:
+    spec.key: 'The provider credential. Write-only: never returned.'
+    spec.is_fallback: Tried only after the provider's other keys. Not allowed with is_byok_only.
+  Workspace:
+    spec.io_logging_api_key_ids: A management key can't change this (403); use the OpenRouter dashboard.
+    spec.io_logging_sampling_rate: A management key can't change this (403); use the OpenRouter dashboard.
+    spec.is_data_discount_logging_enabled: A management key can't change this (403); use the OpenRouter dashboard.
+    spec.is_observability_io_logging_enabled: A management key can't change this (403); use the OpenRouter dashboard.

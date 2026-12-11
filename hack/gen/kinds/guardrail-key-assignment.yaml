@@ -16,12 +16,10 @@ params:
   guardrail_id:
     type: string
     format: uuid
-    description: The unique identifier of the guardrail
 fields:
   key_hash:
     type: string
     minLength: 1
-    description: Hash of the assigned API key
 required: [key_hash]
 id: key_hash
 sample:

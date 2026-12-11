@@ -49,20 +49,15 @@ spec:
             type: object
             properties:
               activate:
-                description: Validate and activate in the same call. On a failed validation the draft is kept and returned with a 422, so fix it and call `/validate` and `/activate` instead of creating it again.
                 type: object
                 properties:
                   workspace_id:
-                    description: Workspace whose BYOK credential is used for the live validation call. The workspace must belong to your account.
                     type: string
               base_url:
-                description: HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
                 type: string
               declared_parameters:
-                description: Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be tested or declared.
                 type: array
                 items:
-                  description: A chat request parameter the endpoint accepts.
                   type: string
                   enum:
                   - temperature
@@ -92,59 +87,45 @@ spec:
                   - web_search_options
                   - verbosity
               declared_region:
-                description: Attest where this deployment processes data.
                 nullable: true
                 type: string
               declared_zdr:
-                description: Attest that this deployment retains no prompt or completion data.
                 nullable: true
                 type: boolean
               model_permaslug:
-                description: Permanent slug of the model this endpoint serves.
                 type: string
               pricing:
-                description: Negotiated per-token rates reported for requests routed to this endpoint.
                 type: object
                 properties:
                   cache_read:
-                    description: "USD per cache-read prompt token, as a decimal string. When omitted, inherited from the public endpoint of the same model and provider: scaled by its cache-read to prompt ratio, or left at the pricing strategy default when it publishes no cache-read rate. Required when there is no such endpoint and the provider bills cache reads."
                     type: string
                   cache_write:
-                    description: "USD per cache-write prompt token, as a decimal string. When omitted, inherited from the public endpoint of the same model and provider: scaled by its cache-write to prompt ratio, or left at the pricing strategy default when it publishes no cache-write rate. Required when there is no such endpoint and the provider bills cache writes."
                     type: string
                   completion:
-                    description: USD per completion token, as a decimal string.
                     type: string
                   prompt:
-                    description: USD per prompt token, as a decimal string.
                     type: string
                 required:
                 - completion
                 - prompt
               provider_slug:
-                description: Slug of the upstream provider.
                 type: string
               settings:
-                description: Capabilities and limits to set over the ones copied from the public endpoint for this model and provider (or from the model). Omitted fields keep the copied values.
                 type: object
                 properties:
                   completions:
                     type: object
                     properties:
                       chat:
-                        description: Serves `/chat/completions`; `null` uses the provider default.
                         nullable: true
                         type: boolean
                       text:
-                        description: Serves `/completions`; `null` uses the provider default.
                         nullable: true
                         type: boolean
                   context_length:
-                    description: Longest prompt plus completion, in tokens, or `null` to keep the model default.
                     nullable: true
                     type: integer
                   excluded_parameters:
-                    description: Request parameters the upstream rejects even though the model supports them; requests using one do not route here. Cannot name a tested parameter.
                     type: array
                     items:
                       type: string
@@ -180,45 +161,34 @@ spec:
                     type: object
                     properties:
                       audio:
-                        description: Accepts audio input. `null` keeps the provider default.
                         nullable: true
                         type: boolean
                       base64_files:
-                        description: Accepts base64 file data. `null` keeps the provider default.
                         nullable: true
                         type: boolean
                       base64_images:
-                        description: Accepts base64 image data. `null` keeps the provider default.
                         nullable: true
                         type: boolean
                       file_urls:
-                        description: Accepts file URLs. `null` keeps the provider default.
                         nullable: true
                         type: boolean
                       image_urls:
-                        description: Accepts image URLs. `null` keeps the provider default.
                         nullable: true
                         type: boolean
                   max_completion_tokens:
-                    description: Longest completion the upstream returns, in tokens, or `null` to keep the model default.
                     nullable: true
                     type: integer
                   max_prompt_tokens:
-                    description: Longest prompt, in tokens, or `null` for no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
                     nullable: true
                     type: integer
                   prompt_caching:
-                    description: Change only the named prompt-caching flags; omitted flags keep their stored value.
                     type: object
                     properties:
                       cache_control:
-                        description: Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
                         type: boolean
                       prompt_cache_key:
-                        description: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
                         type: boolean
                   quantization:
-                    description: Weight precision the deployment runs at; `unknown` when not stated.
                     type: string
                     enum:
                     - int4
@@ -237,29 +207,22 @@ spec:
                     type: object
                     properties:
                       return_mechanism:
-                        description: "Where the upstream puts reasoning tokens in its response: `reasoning` and `reasoning-content` are response fields, `content-string` is inline in the message, `none` returns no reasoning. `null` uses the provider default."
                         nullable: true
                         type: string
                       supported:
-                        description: Whether requests with `reasoning` route to this endpoint.
                         type: boolean
                   tool_choice:
                     type: object
                     properties:
                       auto:
-                        description: "Accepts `tool_choice: \"auto\"`."
                         type: boolean
                       function:
-                        description: Accepts a named function in `tool_choice`.
                         type: boolean
                       none:
-                        description: "Accepts `tool_choice: \"none\"`."
                         type: boolean
                       required:
-                        description: "Accepts `tool_choice: \"required\"`."
                         type: boolean
               upstream_model_id:
-                description: Model or deployment identifier sent to the upstream provider.
                 type: string
               connectionRef:
                 type: object
