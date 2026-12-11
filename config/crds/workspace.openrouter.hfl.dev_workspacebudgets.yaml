@@ -56,6 +56,7 @@ spec:
                 description: Fills {interval} in /workspaces/{workspace_ref}/budgets/{interval}.
               include_byok_in_budgets:
                 type: boolean
+                description: Counts BYOK spend against budgets. Applies to the whole workspace and every interval, not just this budget. Unset keeps the current value.
               limit_usd:
                 type: number
               connectionRef:

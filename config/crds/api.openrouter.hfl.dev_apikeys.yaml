@@ -59,6 +59,7 @@ spec:
                 properties:
                   api_key:
                     type: string
+                    description: Your own key, at least 32 characters and hard to guess. Only a hash is stored; it can't be read back.
                   user:
                     type: string
                 required:

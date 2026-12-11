@@ -84,14 +84,18 @@ spec:
                 type: array
                 items:
                   type: integer
+                description: A management key can't change this (403); use the OpenRouter dashboard.
               io_logging_sampling_rate:
                 type: number
+                description: A management key can't change this (403); use the OpenRouter dashboard.
               is_data_discount_logging_enabled:
                 type: boolean
+                description: A management key can't change this (403); use the OpenRouter dashboard.
               is_observability_broadcast_enabled:
                 type: boolean
               is_observability_io_logging_enabled:
                 type: boolean
+                description: A management key can't change this (403); use the OpenRouter dashboard.
               name:
                 type: string
               slug:

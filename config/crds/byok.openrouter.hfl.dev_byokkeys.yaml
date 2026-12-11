@@ -77,10 +77,12 @@ spec:
                 type: boolean
               is_fallback:
                 type: boolean
+                description: Tried only after the provider's other keys. Not allowed with is_byok_only.
               is_required:
                 type: boolean
               key:
                 type: string
+                description: "The provider credential. Write-only: never returned."
               name:
                 nullable: true
                 type: string

@@ -69,6 +69,7 @@ spec:
                   - global
                   - europe
                   - us
+                description: Allowed ingress regions (global, europe, us); null allows any. Guardrails that apply together intersect.
               allowed_models:
                 nullable: true
                 type: array
@@ -190,7 +191,7 @@ spec:
                 type: string
               workspace_id:
                 type: string
-                description: Where the guardrail is created; omitted, an organization management key uses the default workspace.
+                description: Where the guardrail is created. Omitted, an organization management key uses the default workspace (400 if it was deleted) and a workspace key uses its own; a workspace key gets 403 elsewhere.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
