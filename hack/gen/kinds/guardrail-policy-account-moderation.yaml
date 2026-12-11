@@ -9,7 +9,6 @@ shape: crud
 envelope: data
 fields:
   name:
-    description: Policy name
     maxLength: 255
     minLength: 1
     type: string
@@ -18,11 +17,6 @@ fields:
       armor:
         properties:
           classifier_context:
-            description: 'The Armor context: Claude Code''s `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}`
-              rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment`
-              entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when
-              Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta)
-              rules are judged at the provider''s own boundary.'
             properties:
               auto_mode:
                 properties:
@@ -55,23 +49,16 @@ fields:
             - v
             type: object
           mode:
-            description: '`enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts
-              without withholding any calls, regardless of `on_error`. Default `enforce`.'
             enum:
             - enforce
             - audit
             type: string
           on_error:
-            description: When the classifier cannot answer (timeout, upstream error, context too long)
-              the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
             enum:
             - log
             - block
             type: string
           use_cc_style_default_rules:
-            description: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny,
-              17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the
-              Anthropic Messages API and false elsewhere.
             type: boolean
         nullable: true
         type: object
@@ -197,17 +184,13 @@ fields:
         type: array
     type: object
   is_default:
-    description: Cover every workspace in the account except `opted_out_workspace_ids`. On update, `false`
-      on the current default unsets it.
     type: boolean
   workspace_ids:
-    description: Workspaces the policy covers when it is not the default
     items:
       format: uuid
       type: string
     type: array
   opted_out_workspace_ids:
-    description: Workspaces left out of a default policy
     items:
       format: uuid
       type: string
