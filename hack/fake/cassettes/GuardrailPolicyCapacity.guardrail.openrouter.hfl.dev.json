@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/guardrails/policies/capacity",
+      "body": "{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"name\":\"Per key\",\"policy_type\":\"rate_limit\",\"workspace_id\":\"550e8400-e29b-41d4-a716-446655440000\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"Per key\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/capacity/270000013?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"Per key\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/capacity/270000013?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"Per key\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/capacity/270000013",
+      "body": "{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"name\":\"changed-name\",\"workspace_id\":\"550e8400-e29b-41d4-a716-446655440000\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/capacity/270000013?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/capacity/270000013",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"hfl-live-drift\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/capacity/270000013?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"hfl-live-drift\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/policies/capacity/270000013",
+      "body": "{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"name\":\"changed-name\",\"workspace_id\":\"550e8400-e29b-41d4-a716-446655440000\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/capacity/270000013?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"config\":{\"bucket_by\":[\"api_key\",\"model\"],\"limits\":[{\"limit\":100000,\"models\":\"all\",\"unit\":\"tokens\"}]},\"id\":270000013,\"name\":\"changed-name\",\"overridden_api_key_hashes\":[],\"overridden_member_ids\":[],\"policy_type\":\"rate_limit\",\"reference\":\"legacy_mapping\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/guardrails/policies/capacity/270000013?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/policies/capacity/270000013?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

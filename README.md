@@ -5,13 +5,16 @@ own Terraform provider (`openrouterteam/openrouter`) manages through the
 management API: API keys and BYOK provider credentials, workspaces, their
 members and budgets, guardrails and guardrail policies (per workspace and
 workspace-wide) and their assignments, observability destinations, private
-endpoints, SCIM group mappings and organization settings. OpenRouter
-publishes no Kubernetes operator.
+endpoints, SCIM group mappings and organization settings. It also has kinds
+for capacity policies, private providers, external users and files, which the
+provider does not manage. OpenRouter publishes no Kubernetes operator.
 
 By the numbers: `openrouterteam/openrouter` 0.3.375 (MIT) has 23 resources
-and 208,584 downloads. Operators cover 0. This repository adds **20 kinds**
-standing in for **20 of 23 (87%)** of them: 14 generated from OpenRouter's
-OpenAPI spec and 6 written by hand. The other 3 are in "Not covered" below.
+and 208,584 downloads. Operators cover 0. Of this repository's
+**27 kinds**, 23 stand in for all 23 of them; the other 4 are for API
+resources it has no type for. `docs/coverage` counts the whole API: 20 of its
+21 resources have a kind, and `priority.csv` there says why the last, a batch,
+has none. A test keeps that list whole.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
 `types.yaml` (`TestEveryKindOnFake`, and the rehearsal cassettes in
@@ -49,6 +52,9 @@ OpenAPI item pairs:
   found in its list. `hack/gen/openrouter/derive.py` writes them from the
   pinned spec.
 
+So is `ExternalUser`: OpenRouter only deactivates one, and refuses to register
+it a second time.
+
 One generic manager (`cmd/manager`) runs every kind on krm-rest-runtime's
 reconciler: it creates the resource, reads it back every 10 minutes and puts
 back anything changed outside Kubernetes, and deletes it with the object.
@@ -73,6 +79,11 @@ sent as a bearer token) and a Connection named `default`
 every workspace; a workspace-scoped key only its own. Secret values (a BYOK
 credential's `key`) go in a Kubernetes Secret, not the spec:
 `spec.secretRefs: {<field>: {name, key}}` fills that body field.
+
+OpenRouter describes files as stored with an ordinary API key, not a
+management one. Give `File` objects a Connection of their own whose Secret
+holds `apiKey` instead of `managementKey`, and name it in
+`spec.connectionRef`.
 
 To run only some API groups, install those groups' CRDs from `config/crds`
 and pass `--groups` to the manager.
@@ -130,9 +141,21 @@ spec:
 | `workspace.openrouter.hfl.dev/v1alpha1` `Workspace` | `openrouter_workspace` | crud | `GET /workspaces/{id}` |
 | `workspace.openrouter.hfl.dev/v1alpha1` `WorkspaceBudget` | `openrouter_workspace_budget` | upsert | `GET /workspaces/{workspace_ref}/budgets/{interval}` |
 | `workspace.openrouter.hfl.dev/v1alpha1` `WorkspaceMember` | `openrouter_workspace_member` | crud | `GET /workspaces/{workspace_id}/members` (found by `user_id`) |
+| `guardrail.openrouter.hfl.dev/v1alpha1` `GuardrailPolicyCapacity` | none | crud | `GET /guardrails/policies/capacity/{id}` |
+| `private.openrouter.hfl.dev/v1alpha1` `PrivateProvider` | none | crud | `GET /private-providers/{slug}` |
+| `external.openrouter.hfl.dev/v1alpha1` `ExternalUser` | none | upsert | `GET /external-users/{user}` |
+| `file.openrouter.hfl.dev/v1alpha1` `File` | none | crud | `GET /files/{file_id}` |
 
 **Notes.**
 
+- `GuardrailPolicyCapacity` is an Enterprise beta at OpenRouter.
+- Deleting an `ExternalUser` marks the registration inactive; OpenRouter keeps
+  the ID. Neither that nor `is_active` stops the user's requests.
+- A `File` holds its content in the object, so it is at most about 1 MiB.
+  Its content is fixed, and `workspace_id` is required, so that the file is
+  always looked for where it was stored.
+  The manager keeps every object in memory, so with many large files raise its
+  memory limit (256Mi in `config/manager/manager.yaml`) above their total size.
 - `ApiKey` manages a key's name, limits and workspace, but does not yet
   hand over the key itself: `POST /keys` answers the secret (`key`) beside
   the `data` envelope, where the runtime does not look for secret outputs.

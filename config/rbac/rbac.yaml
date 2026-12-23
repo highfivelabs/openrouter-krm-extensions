@@ -18,6 +18,8 @@ rules:
 - apiGroups:
   - api.openrouter.hfl.dev
   - byok.openrouter.hfl.dev
+  - external.openrouter.hfl.dev
+  - file.openrouter.hfl.dev
   - guardrail.openrouter.hfl.dev
   - observability.openrouter.hfl.dev
   - organization.openrouter.hfl.dev
@@ -27,6 +29,8 @@ rules:
   resources:
   - apikeys
   - byokkeys
+  - externalusers
+  - files
   - guardrailkeyassignments
   - guardrailmemberassignments
   - guardrailpolicyaccountbudgets
@@ -34,6 +38,7 @@ rules:
   - guardrailpolicyaccountmoderations
   - guardrailpolicyapikeyassignments
   - guardrailpolicybudgets
+  - guardrailpolicycapacities
   - guardrailpolicymemberassignments
   - guardrailpolicymodelavailabilities
   - guardrailpolicymoderations
@@ -42,6 +47,7 @@ rules:
   - observabilitydestinations
   - organizationsettingses
   - privateendpoints
+  - privateproviders
   - scimgroupmappings
   - scimorganizationrolemappings
   - workspacebudgets
@@ -57,6 +63,8 @@ rules:
 - apiGroups:
   - api.openrouter.hfl.dev
   - byok.openrouter.hfl.dev
+  - external.openrouter.hfl.dev
+  - file.openrouter.hfl.dev
   - guardrail.openrouter.hfl.dev
   - observability.openrouter.hfl.dev
   - organization.openrouter.hfl.dev
@@ -66,6 +74,8 @@ rules:
   resources:
   - apikeys/status
   - byokkeys/status
+  - externalusers/status
+  - files/status
   - guardrailkeyassignments/status
   - guardrailmemberassignments/status
   - guardrailpolicyaccountbudgets/status
@@ -73,6 +83,7 @@ rules:
   - guardrailpolicyaccountmoderations/status
   - guardrailpolicyapikeyassignments/status
   - guardrailpolicybudgets/status
+  - guardrailpolicycapacities/status
   - guardrailpolicymemberassignments/status
   - guardrailpolicymodelavailabilities/status
   - guardrailpolicymoderations/status
@@ -81,6 +92,7 @@ rules:
   - observabilitydestinations/status
   - organizationsettingses/status
   - privateendpoints/status
+  - privateproviders/status
   - scimgroupmappings/status
   - scimorganizationrolemappings/status
   - workspacebudgets/status
@@ -94,6 +106,8 @@ rules:
 - apiGroups:
   - api.openrouter.hfl.dev
   - byok.openrouter.hfl.dev
+  - external.openrouter.hfl.dev
+  - file.openrouter.hfl.dev
   - guardrail.openrouter.hfl.dev
   - observability.openrouter.hfl.dev
   - organization.openrouter.hfl.dev
@@ -103,6 +117,8 @@ rules:
   resources:
   - apikeys/finalizers
   - byokkeys/finalizers
+  - externalusers/finalizers
+  - files/finalizers
   - guardrailkeyassignments/finalizers
   - guardrailmemberassignments/finalizers
   - guardrailpolicyaccountbudgets/finalizers
@@ -110,6 +126,7 @@ rules:
   - guardrailpolicyaccountmoderations/finalizers
   - guardrailpolicyapikeyassignments/finalizers
   - guardrailpolicybudgets/finalizers
+  - guardrailpolicycapacities/finalizers
   - guardrailpolicymemberassignments/finalizers
   - guardrailpolicymodelavailabilities/finalizers
   - guardrailpolicymoderations/finalizers
@@ -118,6 +135,7 @@ rules:
   - observabilitydestinations/finalizers
   - organizationsettingses/finalizers
   - privateendpoints/finalizers
+  - privateproviders/finalizers
   - scimgroupmappings/finalizers
   - scimorganizationrolemappings/finalizers
   - workspacebudgets/finalizers

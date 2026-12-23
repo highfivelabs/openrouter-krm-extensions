@@ -1,0 +1,2 @@
+resource,tier,category,rationale
+/batches/{id},none,action,"A batch is one run of requests: it is paid for when it is made and its results expire. Declared, it would run, and be paid for, again each time it was gone."

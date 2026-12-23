@@ -5,6 +5,8 @@ resources:
 - api.openrouter.hfl.dev_apikeys.yaml
 - byok.openrouter.hfl.dev_byokkeys.yaml
 - core.openrouter.hfl.dev_connections.yaml
+- external.openrouter.hfl.dev_externalusers.yaml
+- file.openrouter.hfl.dev_files.yaml
 - guardrail.openrouter.hfl.dev_guardrailkeyassignments.yaml
 - guardrail.openrouter.hfl.dev_guardrailmemberassignments.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicyaccountbudgets.yaml
@@ -12,6 +14,7 @@ resources:
 - guardrail.openrouter.hfl.dev_guardrailpolicyaccountmoderations.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicyapikeyassignments.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicybudgets.yaml
+- guardrail.openrouter.hfl.dev_guardrailpolicycapacities.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicymemberassignments.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicymodelavailabilities.yaml
 - guardrail.openrouter.hfl.dev_guardrailpolicymoderations.yaml
@@ -20,6 +23,7 @@ resources:
 - observability.openrouter.hfl.dev_observabilitydestinations.yaml
 - organization.openrouter.hfl.dev_organizationsettingses.yaml
 - private.openrouter.hfl.dev_privateendpoints.yaml
+- private.openrouter.hfl.dev_privateproviders.yaml
 - scim.openrouter.hfl.dev_scimgroupmappings.yaml
 - scim.openrouter.hfl.dev_scimorganizationrolemappings.yaml
 - workspace.openrouter.hfl.dev_workspacebudgets.yaml

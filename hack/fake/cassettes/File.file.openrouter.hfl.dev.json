@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/files?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "multipart": true,
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_shape\":\"openrouter\",\"bytes\":1,\"created_at\":\"example-created-at\",\"downloadable\":true,\"filename\":\"example-filename\",\"id\":270000012,\"mime_type\":\"example-mime-type\",\"object\":\"file\",\"purpose\":\"assistants\",\"size_bytes\":1,\"status\":\"processed\",\"type\":\"file\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/files/270000012?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_shape\":\"openrouter\",\"bytes\":1,\"created_at\":\"example-created-at\",\"downloadable\":true,\"filename\":\"example-filename\",\"id\":270000012,\"mime_type\":\"example-mime-type\",\"object\":\"file\",\"purpose\":\"assistants\",\"size_bytes\":1,\"status\":\"processed\",\"type\":\"file\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/files/270000012?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/files/270000012?workspace_id=550e8400-e29b-41d4-a716-446655440000",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
