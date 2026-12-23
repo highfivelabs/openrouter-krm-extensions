@@ -49,32 +49,24 @@ spec:
             type: object
             properties:
               api_key_hashes:
-                description: Optional allowlist of OpenRouter API key hashes whose traffic is forwarded. `null` or omitted means all keys. Must contain at least one hash if provided. Every hash must belong to an API key in the destination's workspace; any other hash returns 400.
                 nullable: true
                 type: array
                 items:
                   type: string
               broadcast_generation_cost:
-                description: When true, include cost and billing generation metadata.
                 type: boolean
               broadcast_generation_cost_allocation:
-                description: "Beta. When true, include openrouter_cost_allocation: per-token-kind usage and cost, sent only when they reconcile with the billed cost."
                 type: boolean
               broadcast_generation_identity:
-                description: When true, include identity generation metadata.
                 type: boolean
               broadcast_generation_request_context:
-                description: When true, include request-context generation metadata.
                 type: boolean
               config:
-                description: Provider-specific configuration. The shape depends on `type` and is validated server-side.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               enabled:
-                description: Whether this destination should be enabled immediately.
                 type: boolean
               filter_rules:
-                description: Optional structured filter rules controlling which events are forwarded.
                 nullable: true
                 type: object
                 properties:
@@ -136,16 +128,12 @@ spec:
                 required:
                 - groups
               name:
-                description: Human-readable name for the destination.
                 type: string
               privacy_mode:
-                description: When true, request/response bodies are not forwarded — only metadata.
                 type: boolean
               regions:
-                description: Data regions this destination applies to. `eu` is accepted as an alias for `europe` and normalizes to `europe`. Omitting this field defaults to ['global']; the array must be non-empty.
                 type: array
                 items:
-                  description: "`eu` is accepted as an alias for `europe` and normalizes to `europe`."
                   type: string
                   enum:
                   - global
@@ -153,10 +141,8 @@ spec:
                   - us
                   - eu
               sampling_rate:
-                description: Sampling rate between 0.0001 and 1 (1 = 100%).
                 type: number
               type:
-                description: The destination type. Only stable destination types are accepted.
                 type: string
                 enum:
                 - arize
@@ -177,7 +163,6 @@ spec:
                 - weave
                 - webhook
               workspace_id:
-                description: Optional workspace ID. Defaults to the authenticated entity's default workspace, or a workspace-scoped management key's own workspace.
                 type: string
               connectionRef:
                 type: object
