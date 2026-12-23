@@ -154,6 +154,8 @@ spec:
 - A `File` holds its content in the object, so it is at most about 1 MiB.
   Its content is fixed, and `workspace_id` is required, so that the file is
   always looked for where it was stored.
+  The manager keeps every object in memory, so with many large files raise its
+  memory limit (256Mi in `config/manager/manager.yaml`) above their total size.
 - `ApiKey` manages a key's name, limits and workspace, but does not yet
   hand over the key itself: `POST /keys` answers the secret (`key`) beside
   the `data` envelope, where the runtime does not look for secret outputs.
