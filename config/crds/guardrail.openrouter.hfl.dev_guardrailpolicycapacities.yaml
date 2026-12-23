@@ -157,8 +157,10 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.policy_type) || (has(self.fieldRefs) && 'policy_type' in self.fieldRefs) || (has(self.secretRefs) && 'policy_type' in self.secretRefs)
               message: spec.policy_type is required (or set it from spec.fieldRefs.policy_type or spec.secretRefs.policy_type)
-            - rule: "!has(oldSelf.workspace_id) || !has(self.workspace_id) || self.workspace_id == oldSelf.workspace_id"
+            - rule: "!has(oldSelf.workspace_id) || (has(self.workspace_id) && self.workspace_id == oldSelf.workspace_id)"
               message: spec.workspace_id is fixed; delete the object and make another
+            - rule: has(self.workspace_id) || (has(self.fieldRefs) && 'workspace_id' in self.fieldRefs)
+              message: spec.workspace_id is required (or set it from spec.fieldRefs.workspace_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

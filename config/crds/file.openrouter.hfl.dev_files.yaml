@@ -108,7 +108,7 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.workspace_id) || (has(self.fieldRefs) && 'workspace_id' in self.fieldRefs)
               message: spec.workspace_id is required (or set it from spec.fieldRefs.workspace_id)
-            - rule: "!has(oldSelf.workspace_id) || !has(self.workspace_id) || self.workspace_id == oldSelf.workspace_id"
+            - rule: "!has(oldSelf.workspace_id) || (has(self.workspace_id) && self.workspace_id == oldSelf.workspace_id)"
               message: spec.workspace_id is fixed; delete the object and make another
           status:
             type: object
