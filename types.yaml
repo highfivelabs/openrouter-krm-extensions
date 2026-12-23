@@ -514,6 +514,170 @@ kinds:
     updated_at: '2025-08-24T15:45:00Z'
     workspace_id: 550e8400-e29b-41d4-a716-446655440000
   readiness: fake
+- kind: File
+  group: file.openrouter.hfl.dev
+  version: v1alpha1
+  plural: files
+  shape: crud
+  create:
+    method: POST
+    path: /files
+    query:
+      workspace_id: "{workspace_id}"
+  read:
+    method: GET
+    path: /files/{file_id}
+    query:
+      workspace_id: "{workspace_id}"
+  delete:
+    method: DELETE
+    path: /files/{file_id}
+    query:
+      workspace_id: "{workspace_id}"
+  id:
+    param: file_id
+    from: id
+  writeOnly:
+  - file
+  queryFields:
+  - workspace_id
+  multipart:
+    files:
+    - file
+  terraform: []
+  sample:
+    workspace_id: 550e8400-e29b-41d4-a716-446655440000
+    file:
+      name: notes.txt
+      content: example
+  serverFields:
+    _shape: openrouter
+    bytes: 1
+    created_at: example-created-at
+    downloadable: true
+    filename: example-filename
+    mime_type: example-mime-type
+    object: file
+    purpose: assistants
+    size_bytes: 1
+    status: processed
+    type: file
+  readiness: fake
+- kind: GuardrailPolicyCapacity
+  group: guardrail.openrouter.hfl.dev
+  version: v1alpha1
+  plural: guardrailpolicycapacities
+  shape: crud
+  create:
+    method: POST
+    path: /guardrails/policies/capacity
+  read:
+    method: GET
+    path: /guardrails/policies/capacity/{id}
+    query:
+      workspace_id: "{workspace_id}"
+  update:
+    method: PUT
+    path: /guardrails/policies/capacity/{id}
+  delete:
+    method: DELETE
+    path: /guardrails/policies/capacity/{id}
+    query:
+      workspace_id: "{workspace_id}"
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - workspace_id
+  createOnly:
+  - policy_type
+  compare:
+    api_key_hashes: unordered
+    member_ids: unordered
+    opted_out_api_key_hashes: unordered
+    opted_out_member_ids: unordered
+  envelope: data
+  terraform: []
+  sample:
+    name: Per key
+    policy_type: rate_limit
+    config:
+      bucket_by:
+      - api_key
+      - model
+      limits:
+      - unit: tokens
+        limit: 100000
+        models: all
+    workspace_id: 550e8400-e29b-41d4-a716-446655440000
+  serverFields:
+    overridden_api_key_hashes: []
+    overridden_member_ids: []
+    reference: legacy_mapping
+    updated_at: example-updated-at
+  readiness: fake
+- kind: PrivateProvider
+  group: private.openrouter.hfl.dev
+  version: v1alpha1
+  plural: privateproviders
+  shape: crud
+  create:
+    method: POST
+    path: /private-providers
+  read:
+    method: GET
+    path: /private-providers/{slug}
+  update:
+    method: PATCH
+    path: /private-providers/{slug}
+  delete:
+    method: DELETE
+    path: /private-providers/{slug}
+  id:
+    param: slug
+    from: slug
+  createOnly:
+  - name
+  - slug
+  envelope: data
+  terraform: []
+  sample:
+    name: Acme Inference
+    base_url: https://inference.example.com/v1
+  serverFields:
+    created_at: example-created-at
+  readiness: fake
+- kind: ExternalUser
+  group: external.openrouter.hfl.dev
+  version: v1alpha1
+  plural: externalusers
+  shape: upsert
+  create:
+    method: POST
+    path: /external-users
+    body:
+      user: "{user}"
+  read:
+    method: GET
+    path: /external-users/{user}
+  update:
+    method: PATCH
+    path: /external-users/{user}
+  delete:
+    method: DELETE
+    path: /external-users/{user}
+  params:
+  - name: user
+    field: user
+  envelope: data
+  terraform: []
+  sample:
+    user: employee_123
+    is_active: true
+  serverFields:
+    created_at: '2025-08-24T10:30:00Z'
+    updated_at: '2025-08-24T10:30:00Z'
+  readiness: fake
 - kind: GuardrailKeyAssignment
   group: guardrail.openrouter.hfl.dev
   version: v1alpha1

@@ -1,0 +1,39 @@
+# Hand-written: one external user registered with the organization, under an ID
+# of the caller's own. Sources: the pinned spec (POST /external-users, and GET,
+# PATCH and DELETE /external-users/{user}). A DELETE only makes the
+# registration inactive, and a POST of an ID registered before answers 409,
+# active or not. So the user is the one the object names (an upsert): one that
+# is there already is updated, not registered again.
+kind: ExternalUser
+group: external
+shape: upsert
+envelope: data
+params:
+  user:
+    type: string
+    minLength: 1
+    maxLength: 512
+fields:
+  is_active:
+    type: boolean
+required: [is_active]
+sample:
+  user: employee_123
+  is_active: true
+serverFields:
+  created_at: '2025-08-24T10:30:00Z'
+  updated_at: '2025-08-24T10:30:00Z'
+create:
+  method: POST
+  path: /external-users
+  # hooks.go sends the ID alone, which is all a registration takes.
+  body: {user: '{user}'}
+read:
+  method: GET
+  path: /external-users/{user}
+update:
+  method: PATCH
+  path: /external-users/{user}
+delete:
+  method: DELETE
+  path: /external-users/{user}

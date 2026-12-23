@@ -36,6 +36,33 @@ createOnlyFromSpec: true
 # written by hack/gen/openrouter/derive.py from the pinned spec.
 handwritten: {dir: kinds}
 overrides:
+  # API resources Terraform has no type for. ExternalUser is written by hand.
+  apiKinds:
+    /files/{file_id}: File
+    /guardrails/policies/capacity/{id}: GuardrailPolicyCapacity
+    /private-providers/{slug}: PrivateProvider
+  apiSamples:
+    /files/{file_id}: {file: {name: notes.txt, content: example}, workspace_id: 550e8400-e29b-41d4-a716-446655440000}
+    /guardrails/policies/capacity/{id}: {name: Per key, policy_type: rate_limit, workspace_id: 550e8400-e29b-41d4-a716-446655440000, config: {bucket_by: [api_key, model], limits: [{unit: tokens, limit: 100000, models: all}]}}
+    /private-providers/{slug}: {name: Acme Inference, base_url: 'https://inference.example.com/v1'}
+  multipart:
+  - /files/{file_id}
+  # Every call on a file names its workspace: left out, it would be the key's
+  # default one, which can change.
+  queryFields:
+    /files/{file_id}: [workspace_id]
+  # A policy or a file is found again only in the workspace it was made in:
+  # changed, the object would make a second one and leave the first.
+  validations:
+    /files/{file_id}: &workspaceIsFixed
+    - rule: "!has(oldSelf.workspace_id) || !has(self.workspace_id) || self.workspace_id == oldSelf.workspace_id"
+      message: spec.workspace_id is fixed; delete the object and make another
+    /guardrails/policies/capacity/{id}: *workspaceIsFixed
+  # How the create moves another policy's assignments, not what this one is.
+  dropFields:
+    /guardrails/policies/capacity/{id}: [move_existing_assignments]
+  compare:
+    /guardrails/policies/capacity/{id}: {api_key_hashes: unordered, member_ids: unordered, opted_out_api_key_hashes: unordered, opted_out_member_ids: unordered}
   map:
     # /byok is the BYOK provider credentials API ("bring your own key").
     openrouter_byok_key: /byok/{id}
@@ -53,12 +80,15 @@ overrides:
         format: uuid
         required: true
     /guardrails/policies/model-availability/{id}: *policyWorkspace
+    /guardrails/policies/capacity/{id}: *policyWorkspace
     /guardrails/policies/moderation/{id}: *policyWorkspace
   readQuery:
+    /guardrails/policies/capacity/{id}: {workspace_id: '{workspace_id}'}
     /guardrails/policies/budget/{id}: {workspace_id: '{workspace_id}'}
     /guardrails/policies/model-availability/{id}: {workspace_id: '{workspace_id}'}
     /guardrails/policies/moderation/{id}: {workspace_id: '{workspace_id}'}
   deleteQuery:
+    /guardrails/policies/capacity/{id}: {workspace_id: '{workspace_id}'}
     /guardrails/policies/budget/{id}: {workspace_id: '{workspace_id}'}
     /guardrails/policies/model-availability/{id}: {workspace_id: '{workspace_id}'}
     /guardrails/policies/moderation/{id}: {workspace_id: '{workspace_id}'}
@@ -74,6 +104,22 @@ overrides:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  ExternalUser:
+    spec.user: Your own ID for the user, as sent in user on requests. Fixed.
+    spec.is_active: Only a mark on the registration. It does not stop the user's requests.
+  File:
+    spec.file: Fixed, and held in this object, so at most about 1 MiB. Set content for text or contentBase64 for anything else, not both.
+    spec.workspace_id: Where the file is stored. Fixed.
+  GuardrailPolicyCapacity:
+    spec.workspace_id: The policy's workspace. Fixed. Needs a management key of the organization's.
+    spec.api_key_hashes: The whole list. Set it together with member_ids, or neither.
+    spec.member_ids: The whole list. Set it together with api_key_hashes, or neither.
+    spec.is_workspace_default: Making this the default unsets the workspace's present one, so set it on one policy only.
+    spec.config.bucket_by: Has member or api_key in it, and model last.
+  PrivateProvider:
+    spec.name: Fixed.
+    spec.slug: Fixed. Made from the name unless you set it.
+    spec.base_url: Used by the provider's private endpoints that set none of their own.
   Guardrail:
     spec.limit_usd: 'Spending limit in USD. Set it together with reset_interval: one without the other is refused.'
     spec.enforce_zdr: 'Deprecated: use the per-provider enforce_zdr_* fields. A value here is copied into the ones left unset.'
