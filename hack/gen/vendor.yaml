@@ -137,8 +137,6 @@ describe:
     spec.workspace_id: The policy's workspace. An organization management key must set it; a workspace key defaults to its own and may set no other.
   WorkspaceBudget:
     spec.include_byok_in_budgets: Counts BYOK spend against budgets. Applies to the whole workspace and every interval, not just this budget. Unset keeps the current value.
-  ApiKey:
-    spec.external.api_key: Your own key, at least 32 characters and hard to guess. Only a hash is stored; it can't be read back.
   ByokKey:
     spec.key: 'The provider credential. Write-only: never returned.'
     spec.is_fallback: Tried only after the provider's other keys. Not allowed with is_byok_only.
