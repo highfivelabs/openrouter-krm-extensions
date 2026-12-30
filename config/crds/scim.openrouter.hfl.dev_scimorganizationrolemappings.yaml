@@ -53,6 +53,7 @@ spec:
                 enum:
                 - admin
                 - member
+                - viewer
               scim_group_id:
                 type: string
               connectionRef:

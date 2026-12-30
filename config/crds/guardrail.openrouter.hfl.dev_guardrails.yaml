@@ -129,6 +129,9 @@ spec:
                     label:
                       nullable: true
                       type: string
+                    name:
+                      nullable: true
+                      type: string
                     pattern:
                       type: string
                   required:
@@ -147,6 +150,9 @@ spec:
                 nullable: true
                 type: boolean
               enforce_first_party_harness_models:
+                nullable: true
+                type: boolean
+              enforce_verified_zdr:
                 nullable: true
                 type: boolean
               enforce_zdr:

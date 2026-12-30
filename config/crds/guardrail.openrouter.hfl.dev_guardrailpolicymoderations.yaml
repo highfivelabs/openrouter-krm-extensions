@@ -156,6 +156,9 @@ spec:
                         label:
                           nullable: true
                           type: string
+                        name:
+                          nullable: true
+                          type: string
                         pattern:
                           type: string
                       required:

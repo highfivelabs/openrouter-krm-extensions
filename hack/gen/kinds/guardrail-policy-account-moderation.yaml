@@ -120,6 +120,12 @@ fields:
               maxLength: 100
               nullable: true
               type: string
+            name:
+              maxLength: 50
+              minLength: 1
+              pattern: ^[\p{L}\p{N} _.-]+$
+              nullable: true
+              type: string
             pattern:
               maxLength: 100000
               minLength: 1

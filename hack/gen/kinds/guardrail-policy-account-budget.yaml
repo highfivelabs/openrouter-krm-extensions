@@ -17,7 +17,8 @@ fields:
       include_byok_in_budgets:
         type: boolean
       limit_usd:
-        minimum: 0
+        format: double
+        minimum: 1.0e-06
         nullable: true
         type: number
       reset_interval:

@@ -53,6 +53,8 @@ spec:
                 enum:
                 - admin
                 - member
+                - viewer
+                - restricted_viewer
               scim_group_id:
                 type: string
               workspace_id:

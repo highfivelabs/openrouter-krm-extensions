@@ -334,8 +334,7 @@ kinds:
   envelope: data
   terraform:
   - openrouter_organization_settings
-  sample:
-    is_filtered_model_catalog_enabled: true
+  sample: {}
   readiness: fake
 - kind: PrivateEndpoint
   group: private.openrouter.hfl.dev
@@ -474,10 +473,16 @@ kinds:
     name: Production
     slug: production
   serverFields:
+    api_key_tag_policy:
+      is_tags_required_on_new_keys: true
+      required_tag_keys: []
+      is_admin_defined_keys_only: false
+      effective_required_tag_keys: []
     created_at: '2025-08-24T10:30:00Z'
     created_by: user_abc123
     default_guardrail_id: 595d5849-7e86-51fd-a7c0-705c34e4afff
     include_byok_in_budgets: false
+    shadow_api_key_hash: example-shadow-api-key-hash
     updated_at: '2025-08-24T15:45:00Z'
   readiness: fake
 - kind: WorkspaceBudget

@@ -48,6 +48,21 @@ spec:
           spec:
             type: object
             properties:
+              api_key_tag_policy:
+                type: object
+                properties:
+                  is_admin_defined_keys_only:
+                    type: boolean
+                  is_tags_required_on_new_keys:
+                    type: boolean
+                  required_tag_keys:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - is_admin_defined_keys_only
+                - is_tags_required_on_new_keys
+                - required_tag_keys
               is_filtered_model_catalog_enabled:
                 type: boolean
               connectionRef:
@@ -89,9 +104,6 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            x-kubernetes-validations:
-            - rule: has(self.is_filtered_model_catalog_enabled) || (has(self.fieldRefs) && 'is_filtered_model_catalog_enabled' in self.fieldRefs) || (has(self.secretRefs) && 'is_filtered_model_catalog_enabled' in self.secretRefs)
-              message: spec.is_filtered_model_catalog_enabled is required (or set it from spec.fieldRefs.is_filtered_model_catalog_enabled or spec.secretRefs.is_filtered_model_catalog_enabled)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

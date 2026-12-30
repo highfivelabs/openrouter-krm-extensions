@@ -4,7 +4,7 @@
 #
 # The spec: OpenRouter's OpenAPI document (info.license MIT), as OpenRouter's
 # Apache-2.0 TypeScript SDK commits it (.speakeasy/in.openapi.yaml at
-# 0df29f48, 2026-12-04). OpenRouter's Terraform provider v0.3.375, the release
+# edf40f0d, 2026-12-28). OpenRouter's Terraform provider v0.3.375, the release
 # terraform-gaps.json names, was built from the same bytes (its
 # .speakeasy/in.openapi.yaml at that tag). The document OpenRouter serves at
 # https://openrouter.ai/openapi.json (fetched 2026-12-04) has the same paths,
@@ -22,7 +22,7 @@ terraform:
   gaps: terraform-gaps.json
 specs:
 - file: specs/openrouter.yaml
-  url: https://raw.githubusercontent.com/OpenRouterTeam/typescript-sdk/0df29f48811b0b5b8bf1dd528aec0fc2bf0035fc/.speakeasy/in.openapi.yaml
+  url: https://raw.githubusercontent.com/OpenRouterTeam/typescript-sdk/edf40f0d7f298a0cc8799a7bb69ec3b52efe31a2/.speakeasy/in.openapi.yaml
 # Every management answer wraps the object in {"data": ...}; requests are bare.
 envelope:
   response:
