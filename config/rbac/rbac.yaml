@@ -25,9 +25,11 @@ rules:
   - organization.openrouter.hfl.dev
   - private.openrouter.hfl.dev
   - scim.openrouter.hfl.dev
+  - shadow.openrouter.hfl.dev
   - workspace.openrouter.hfl.dev
   resources:
   - apikeys
+  - apikeytags
   - byokkeys
   - externalusers
   - files
@@ -50,6 +52,7 @@ rules:
   - privateproviders
   - scimgroupmappings
   - scimorganizationrolemappings
+  - shadowrules
   - workspacebudgets
   - workspacedefaultguardrails
   - workspacemembers
@@ -70,9 +73,11 @@ rules:
   - organization.openrouter.hfl.dev
   - private.openrouter.hfl.dev
   - scim.openrouter.hfl.dev
+  - shadow.openrouter.hfl.dev
   - workspace.openrouter.hfl.dev
   resources:
   - apikeys/status
+  - apikeytags/status
   - byokkeys/status
   - externalusers/status
   - files/status
@@ -95,6 +100,7 @@ rules:
   - privateproviders/status
   - scimgroupmappings/status
   - scimorganizationrolemappings/status
+  - shadowrules/status
   - workspacebudgets/status
   - workspacedefaultguardrails/status
   - workspacemembers/status
@@ -113,9 +119,11 @@ rules:
   - organization.openrouter.hfl.dev
   - private.openrouter.hfl.dev
   - scim.openrouter.hfl.dev
+  - shadow.openrouter.hfl.dev
   - workspace.openrouter.hfl.dev
   resources:
   - apikeys/finalizers
+  - apikeytags/finalizers
   - byokkeys/finalizers
   - externalusers/finalizers
   - files/finalizers
@@ -138,6 +146,7 @@ rules:
   - privateproviders/finalizers
   - scimgroupmappings/finalizers
   - scimorganizationrolemappings/finalizers
+  - shadowrules/finalizers
   - workspacebudgets/finalizers
   - workspacedefaultguardrails/finalizers
   - workspacemembers/finalizers

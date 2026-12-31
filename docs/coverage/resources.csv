@@ -1,4 +1,5 @@
 service,resource,shape,terraform,official_terraform,ours_kinds
+api-key-tags,/api-key-tags/{key},crud,,,ApiKeyTag
 batches,/batches/{id},crud,,,
 byok,/byok/{id},crud,openrouter_byok_key,,ByokKey
 external-users,/external-users/{user},crud,,,ExternalUser
@@ -16,6 +17,7 @@ observability,/observability/destinations/{id},crud,openrouter_observability_des
 organization,/organization/settings,settings,openrouter_organization_settings,,OrganizationSettings
 private-endpoints,/private-endpoints/{id},crud,openrouter_private_endpoint,,PrivateEndpoint
 private-providers,/private-providers/{slug},crud,,,PrivateProvider
+routing,/routing/shadow-rules/{id},crud,,,ShadowRule
 scim,/scim/group-mappings/{id},crud,openrouter_scim_group_mapping,,ScimGroupMapping
 scim,/scim/organization-role-mappings/{id},crud,openrouter_scim_organization_role_mapping,,ScimOrganizationRoleMapping
 workspaces,/workspaces/{id},crud,openrouter_workspace,,Workspace

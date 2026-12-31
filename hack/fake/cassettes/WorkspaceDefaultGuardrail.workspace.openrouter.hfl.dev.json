@@ -7,73 +7,73 @@
       "path": "/workspaces/0df9e665-d932-4000-8000-000000000001",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"monthly\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "body": "{\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "body": "{\"reset_interval\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"hfl-live-drift\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"hfl-live-drift\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "body": "{\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/guardrails/270000015",
+      "path": "/guardrails/270000019",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"default_guardrail_id\":\"270000015\",\"id\":\"270000015\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
+      "response": "{\"data\":{\"default_guardrail_id\":\"270000019\",\"id\":\"270000019\",\"limit_usd\":50,\"reset_interval\":\"changed-reset_interval\"}}\n"
     }
   ]
 }

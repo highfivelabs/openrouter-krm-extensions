@@ -92,6 +92,7 @@ spec:
                 - ai21
                 - aion-labs
                 - akashml
+                - alchemy
                 - alibaba
                 - amazon-bedrock
                 - amazon-bedrock/claude-on-aws
@@ -100,6 +101,7 @@ spec:
                 - antdigital
                 - anthropic
                 - anthropic/2
+                - anyscale
                 - arcee-ai
                 - assemblyai
                 - atlas-cloud
@@ -117,6 +119,7 @@ spec:
                 - claude-on-aws
                 - cloudflare
                 - cohere
+                - confidential-ai
                 - coreweave
                 - cosine
                 - crusoe
@@ -130,6 +133,7 @@ spec:
                 - digitalocean
                 - doubleword
                 - elevenlabs
+                - fal
                 - featherless
                 - fireworks
                 - fish-audio
@@ -139,14 +143,17 @@ spec:
                 - google-vertex
                 - groq
                 - heygen
+                - hyperbolic
                 - inception
                 - inceptron
                 - inferact-vllm
                 - inference-net
                 - infermatic
                 - inflection
+                - inworld
                 - io-net
                 - ionstream
+                - juice
                 - krea
                 - kt
                 - langchain
@@ -167,10 +174,12 @@ spec:
                 - nex-agi
                 - nextbit
                 - novita
+                - nscale
                 - nvidia
                 - ollama
                 - open-inference
                 - openai
+                - ornn
                 - parallel
                 - parasail
                 - pareto-alpha
@@ -186,6 +195,7 @@ spec:
                 - quiver
                 - recraft
                 - recursive
+                - reflection
                 - reka
                 - relace
                 - respan
@@ -202,10 +212,12 @@ spec:
                 - speechify
                 - stepfun
                 - streamlake
+                - subquadratic
                 - switchpoint
                 - tencent
                 - tenstorrent
                 - thinkingmachines
+                - tinfoil
                 - together
                 - typesafe
                 - unbiased

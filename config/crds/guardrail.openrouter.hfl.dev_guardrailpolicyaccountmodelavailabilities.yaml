@@ -92,6 +92,9 @@ spec:
                   enforce_first_party_harness_models:
                     nullable: true
                     type: boolean
+                  enforce_verified_zdr:
+                    nullable: true
+                    type: boolean
                   enforce_zdr:
                     nullable: true
                     type: boolean

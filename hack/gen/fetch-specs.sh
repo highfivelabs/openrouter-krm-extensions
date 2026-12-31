@@ -5,4 +5,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p specs
-[ -s specs/openrouter.yaml ] || curl -fsSL -o specs/openrouter.yaml "https://raw.githubusercontent.com/OpenRouterTeam/typescript-sdk/0df29f48811b0b5b8bf1dd528aec0fc2bf0035fc/.speakeasy/in.openapi.yaml"
+[ -s specs/openrouter.yaml ] || curl -fsSL -o specs/openrouter.yaml "https://raw.githubusercontent.com/OpenRouterTeam/typescript-sdk/edf40f0d7f298a0cc8799a7bb69ec3b52efe31a2/.speakeasy/in.openapi.yaml"

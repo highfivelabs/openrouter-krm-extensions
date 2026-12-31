@@ -474,10 +474,16 @@ kinds:
     name: Production
     slug: production
   serverFields:
+    api_key_tag_policy:
+      is_tags_required_on_new_keys: true
+      required_tag_keys: []
+      is_admin_defined_keys_only: false
+      effective_required_tag_keys: []
     created_at: '2025-08-24T10:30:00Z'
     created_by: user_abc123
     default_guardrail_id: 595d5849-7e86-51fd-a7c0-705c34e4afff
     include_byok_in_budgets: false
+    shadow_api_key_hash: example-shadow-api-key-hash
     updated_at: '2025-08-24T15:45:00Z'
   readiness: fake
 - kind: WorkspaceBudget
@@ -513,6 +519,38 @@ kinds:
     reset_interval: monthly
     updated_at: '2025-08-24T15:45:00Z'
     workspace_id: 550e8400-e29b-41d4-a716-446655440000
+  readiness: fake
+- kind: ApiKeyTag
+  group: api.openrouter.hfl.dev
+  version: v1alpha1
+  plural: apikeytags
+  shape: crud
+  create:
+    method: POST
+    path: /api-key-tags
+  read:
+    method: GET
+    path: /api-key-tags/{key}
+  update:
+    method: PATCH
+    path: /api-key-tags/{key}
+  delete:
+    method: DELETE
+    path: /api-key-tags/{key}
+  id:
+    param: key
+    from: key
+  createOnly:
+  - key
+  compare:
+    allowed_values: unordered
+  envelope: data
+  terraform: []
+  sample:
+    key: team
+    allowed_values:
+    - platform
+    - research
   readiness: fake
 - kind: File
   group: file.openrouter.hfl.dev
@@ -646,6 +684,37 @@ kinds:
     base_url: https://inference.example.com/v1
   serverFields:
     created_at: example-created-at
+  readiness: fake
+- kind: ShadowRule
+  group: shadow.openrouter.hfl.dev
+  version: v1alpha1
+  plural: shadowrules
+  shape: crud
+  create:
+    method: POST
+    path: /routing/shadow-rules
+  read:
+    method: GET
+    path: /routing/shadow-rules/{id}
+  update:
+    method: PATCH
+    path: /routing/shadow-rules/{id}
+  delete:
+    method: DELETE
+    path: /routing/shadow-rules/{id}
+  id:
+    param: id
+    from: id
+  envelope: data
+  terraform: []
+  sample:
+    workspace_id: 550e8400-e29b-41d4-a716-446655440000
+    source_model: openai/gpt-5
+    target_model: openai/gpt-5-mini
+    sample_percent: 10
+  serverFields:
+    created_at: '2026-10-21T10:30:00.000Z'
+    updated_at: '2026-10-21T10:30:00.000Z'
   readiness: fake
 - kind: ExternalUser
   group: external.openrouter.hfl.dev

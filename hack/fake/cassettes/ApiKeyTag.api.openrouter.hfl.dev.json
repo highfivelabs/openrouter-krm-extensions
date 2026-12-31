@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api-key-tags",
+      "body": "{\"allowed_values\":[\"platform\",\"research\"],\"key\":\"team\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_values\":[\"research\",\"platform\"],\"key\":\"team\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api-key-tags/team",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_values\":[\"research\",\"platform\"],\"key\":\"team\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api-key-tags/team",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api-key-tags/team",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
