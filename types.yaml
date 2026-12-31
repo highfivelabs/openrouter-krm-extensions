@@ -334,7 +334,8 @@ kinds:
   envelope: data
   terraform:
   - openrouter_organization_settings
-  sample: {}
+  sample:
+    is_filtered_model_catalog_enabled: true
   readiness: fake
 - kind: PrivateEndpoint
   group: private.openrouter.hfl.dev
@@ -519,6 +520,38 @@ kinds:
     updated_at: '2025-08-24T15:45:00Z'
     workspace_id: 550e8400-e29b-41d4-a716-446655440000
   readiness: fake
+- kind: ApiKeyTag
+  group: api.openrouter.hfl.dev
+  version: v1alpha1
+  plural: apikeytags
+  shape: crud
+  create:
+    method: POST
+    path: /api-key-tags
+  read:
+    method: GET
+    path: /api-key-tags/{key}
+  update:
+    method: PATCH
+    path: /api-key-tags/{key}
+  delete:
+    method: DELETE
+    path: /api-key-tags/{key}
+  id:
+    param: key
+    from: key
+  createOnly:
+  - key
+  compare:
+    allowed_values: unordered
+  envelope: data
+  terraform: []
+  sample:
+    key: team
+    allowed_values:
+    - platform
+    - research
+  readiness: fake
 - kind: File
   group: file.openrouter.hfl.dev
   version: v1alpha1
@@ -651,6 +684,37 @@ kinds:
     base_url: https://inference.example.com/v1
   serverFields:
     created_at: example-created-at
+  readiness: fake
+- kind: ShadowRule
+  group: shadow.openrouter.hfl.dev
+  version: v1alpha1
+  plural: shadowrules
+  shape: crud
+  create:
+    method: POST
+    path: /routing/shadow-rules
+  read:
+    method: GET
+    path: /routing/shadow-rules/{id}
+  update:
+    method: PATCH
+    path: /routing/shadow-rules/{id}
+  delete:
+    method: DELETE
+    path: /routing/shadow-rules/{id}
+  id:
+    param: id
+    from: id
+  envelope: data
+  terraform: []
+  sample:
+    workspace_id: 550e8400-e29b-41d4-a716-446655440000
+    source_model: openai/gpt-5
+    target_model: openai/gpt-5-mini
+    sample_percent: 10
+  serverFields:
+    created_at: '2026-10-21T10:30:00.000Z'
+    updated_at: '2026-10-21T10:30:00.000Z'
   readiness: fake
 - kind: ExternalUser
   group: external.openrouter.hfl.dev

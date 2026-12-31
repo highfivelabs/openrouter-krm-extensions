@@ -8,21 +8,21 @@
       "body": "{\"name\":\"Production\",\"slug\":\"production\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"Production\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"Production\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "GET",
       "path": "/workspaces/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"Production\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"Production\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "GET",
       "path": "/workspaces/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"Production\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"Production\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "PATCH",
@@ -30,14 +30,14 @@
       "body": "{\"name\":\"changed-name\",\"slug\":\"production\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "GET",
       "path": "/workspaces/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "PATCH",
@@ -45,14 +45,14 @@
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"hfl-live-drift\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"hfl-live-drift\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "GET",
       "path": "/workspaces/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"hfl-live-drift\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"hfl-live-drift\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "PATCH",
@@ -60,14 +60,14 @@
       "body": "{\"name\":\"changed-name\",\"slug\":\"production\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "GET",
       "path": "/workspaces/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
+      "response": "{\"data\":{\"api_key_tag_policy\":{\"effective_required_tag_keys\":[],\"is_admin_defined_keys_only\":false,\"is_tags_required_on_new_keys\":true,\"required_tag_keys\":[]},\"created_at\":\"2025-08-24T10:30:00Z\",\"created_by\":\"user_abc123\",\"default_guardrail_id\":\"595d5849-7e86-51fd-a7c0-705c34e4afff\",\"id\":270000011,\"include_byok_in_budgets\":false,\"name\":\"changed-name\",\"shadow_api_key_hash\":\"example-shadow-api-key-hash\",\"slug\":\"production\",\"updated_at\":\"2025-08-24T15:45:00Z\"}}\n"
     },
     {
       "method": "DELETE",

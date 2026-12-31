@@ -11,9 +11,9 @@ provider does not manage. OpenRouter publishes no Kubernetes operator.
 
 By the numbers: `openrouterteam/openrouter` 0.3.375 (MIT) has 23 resources
 and 208,584 downloads. Operators cover 0. Of this repository's
-**27 kinds**, 23 stand in for all 23 of them; the other 4 are for API
-resources it has no type for. `docs/coverage` counts the whole API: 20 of its
-21 resources have a kind, and `priority.csv` there says why the last, a batch,
+**29 kinds**, 23 stand in for all 23 of them; the other 6 are for API
+resources it has no type for. `docs/coverage` counts the whole API: 22 of its
+23 resources have a kind, and `priority.csv` there says why the last, a batch,
 has none. A test keeps that list whole.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
@@ -34,11 +34,10 @@ resource list and writes:
 The spec is pinned in `hack/gen/vendor.yaml` to the copy OpenRouter commits
 to its TypeScript SDK
 ([OpenRouterTeam/typescript-sdk](https://github.com/OpenRouterTeam/typescript-sdk),
-`.speakeasy/in.openapi.yaml` at commit `0df29f48`, 2026-12-04);
+`.speakeasy/in.openapi.yaml` at commit `edf40f0d`, 2026-12-28);
 `hack/gen/fetch-specs.sh` downloads it. The Terraform provider's v0.3.375
-release was built from the same file, byte for byte, and it is the document
-OpenRouter serves at `https://openrouter.ai/openapi.json` (the same paths;
-the served copy adds SDK generator annotations).
+release, which the coverage above counts, was built from an earlier commit of
+it (`0df29f48`, 2026-12-04).
 
 Six kinds are hand-written (`hack/gen/kinds/`), for resources whose calls no
 OpenAPI item pairs:
@@ -145,10 +144,16 @@ spec:
 | `private.openrouter.hfl.dev/v1alpha1` `PrivateProvider` | none | crud | `GET /private-providers/{slug}` |
 | `external.openrouter.hfl.dev/v1alpha1` `ExternalUser` | none | upsert | `GET /external-users/{user}` |
 | `file.openrouter.hfl.dev/v1alpha1` `File` | none | crud | `GET /files/{file_id}` |
+| `api.openrouter.hfl.dev/v1alpha1` `ApiKeyTag` | none | crud | `GET /api-key-tags/{key}` |
+| `shadow.openrouter.hfl.dev/v1alpha1` `ShadowRule` | none | crud | `GET /routing/shadow-rules/{id}` |
 
 **Notes.**
 
-- `GuardrailPolicyCapacity` is an Enterprise beta at OpenRouter.
+- `GuardrailPolicyCapacity` is an Enterprise beta at OpenRouter, and
+  `ShadowRule` an Enterprise private beta: other accounts are refused.
+- Deleting an `ApiKeyTag` also removes the tag from every API key that
+  carries it, and from the required tag keys of the organization and of
+  every workspace.
 - Deleting an `ExternalUser` marks the registration inactive; OpenRouter keeps
   the ID. Neither that nor `is_active` stops the user's requests.
 - A `File` holds its content in the object, so it is at most about 1 MiB.
