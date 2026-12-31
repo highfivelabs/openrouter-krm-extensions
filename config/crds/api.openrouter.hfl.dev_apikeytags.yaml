@@ -56,7 +56,7 @@ spec:
                 type: boolean
               key:
                 type: string
-                description: The tag key, defined for the whole organization. Fixed. Deleting this object also removes the tag from every API key that carries it, and from the required tag keys of the organization and of every workspace.
+                description: The tag key, defined for the whole organization. Fixed. Deleting this object also removes the tag from every API key that carries it, and from the required tag keys of the organization and of every workspace. OpenRouter matches keys without regard to case, so write the casing it stores; before deleting an adopted object that differs only in case, set the krm.hfl.dev/deletion-policy annotation to abandon, or the tag is removed.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

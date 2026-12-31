@@ -19,6 +19,7 @@ The OpenRouter spec pin moves from `0df29f48` (2026-12-04) to `edf40f0d`
 - `ShadowRule`: copies a share of one model's traffic to another target
   (an Enterprise private beta at OpenRouter).
 - New fields: `ApiKey` `spec.tags`; `Guardrail` `spec.enforce_verified_zdr`
-  and `spec.content_filters[].name`; the same two on the model availability
-  and moderation policies; `OrganizationSettings` `spec.api_key_tag_policy`;
-  more `ByokKey` providers, SCIM roles and observability filter fields.
+  and `spec.content_filters[].name`; `spec.enforce_verified_zdr` on the model
+  availability policy and `spec.content_filters[].name` on the moderation
+  policy; `OrganizationSettings` `spec.api_key_tag_policy`; more `ByokKey`
+  providers, SCIM roles and observability filter fields.

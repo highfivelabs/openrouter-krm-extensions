@@ -121,12 +121,15 @@ overrides:
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
   ApiKeyTag:
-    spec.key: The tag key, defined for the whole organization. Fixed. Deleting this object also removes the tag from every API key that carries it, and from the required tag keys of the organization and of every workspace.
+    spec.key: The tag key, defined for the whole organization. Fixed. Deleting this object also removes the tag from every API key that carries it, and from the required tag keys of the organization and of every workspace. OpenRouter matches keys without regard to case, so write the casing it stores; before deleting an adopted object that differs only in case, set the krm.hfl.dev/deletion-policy annotation to abandon, or the tag is removed.
     spec.allowed_values: The approved values. Set is_values_locked to refuse any other. Changing them leaves existing API key tags as they are.
   ShadowRule:
     spec.workspace_id: The workspace whose traffic is copied. It needs a shadow key and a mode that allows shadow traffic. Fixed.
     spec.source_model: The model whose traffic is copied. Fixed.
-    spec.sample_percent: The share of requests copied. A shadow rule is an Enterprise private beta; other accounts are refused.
+    spec.sample_percent: The share of requests copied, in percent. Left out of a new rule, every matching request is copied. To copy every request on an existing rule, set 100, never null, which alone is not sent and takes effect with a later change. A shadow rule is an Enterprise private beta; other accounts are refused.
+    spec.target_model: The model each copy runs. Left out of a new rule, it is the source model. To return an existing rule to the source model, set that value here, never null, which alone is not sent.
+    spec.target_endpoint_id: The endpoint the copies go to. Set this or target_byok_key_id, not both. To change an existing rule from one to the other, delete this object and make another; removing a field keeps its stored value.
+    spec.target_byok_key_id: The BYOK credential the copies go through. Set this or target_endpoint_id, not both. To change an existing rule from one to the other, delete this object and make another; removing a field keeps its stored value.
   ExternalUser:
     spec.user: Your own ID for the user, as sent in user on requests. Fixed.
     spec.is_active: Only a mark on the registration. It does not stop the user's requests.

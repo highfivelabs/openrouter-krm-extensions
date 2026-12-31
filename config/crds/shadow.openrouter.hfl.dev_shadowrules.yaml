@@ -52,19 +52,22 @@ spec:
               sample_percent:
                 nullable: true
                 type: integer
-                description: The share of requests copied. A shadow rule is an Enterprise private beta; other accounts are refused.
+                description: The share of requests copied, in percent. Left out of a new rule, every matching request is copied. To copy every request on an existing rule, set 100, never null, which alone is not sent and takes effect with a later change. A shadow rule is an Enterprise private beta; other accounts are refused.
               source_model:
                 type: string
                 description: The model whose traffic is copied. Fixed.
               target_byok_key_id:
                 nullable: true
                 type: string
+                description: The BYOK credential the copies go through. Set this or target_endpoint_id, not both. To change an existing rule from one to the other, delete this object and make another; removing a field keeps its stored value.
               target_endpoint_id:
                 nullable: true
                 type: string
+                description: The endpoint the copies go to. Set this or target_byok_key_id, not both. To change an existing rule from one to the other, delete this object and make another; removing a field keeps its stored value.
               target_model:
                 nullable: true
                 type: string
+                description: The model each copy runs. Left out of a new rule, it is the source model. To return an existing rule to the source model, set that value here, never null, which alone is not sent.
               workspace_id:
                 type: string
                 description: The workspace whose traffic is copied. It needs a shadow key and a mode that allows shadow traffic. Fixed.
